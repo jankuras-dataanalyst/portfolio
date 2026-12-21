@@ -13,10 +13,17 @@
   <meta property="og:title" content="Jan Kuraś – Data Analyst">
   <meta property="og:description" content="Data Analyst portfolio of Jan Kuraś: Power BI, SQL, Python and Excel projects built on real data, two of them updating automatically.">
   <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
     <div class="container">
@@ -26,12 +33,12 @@
         <a href="#skills" class="hide-sm">Skills</a>
         <a href="#about" class="hide-sm">About</a>
         <a href="resume.html">Resume</a>
-        <a href="#contact" class="hide-sm">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section class="hero">
       <div class="container">
@@ -43,8 +50,10 @@
             Every project here uses real data, and two of them update themselves automatically,
             so their charts always show the latest numbers.
           </p>
+          <p class="hero-now">Currently <strong>Data Feature Associate at Macrobond</strong></p>
           <div class="btn-row">
             <a class="btn btn-primary" href="#projects">See projects</a>
+            <a class="btn" href="#contact">Contact me</a>
             <a class="btn" href="resume.html">Resume</a>
             <a class="btn" href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
             <a class="btn" href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
@@ -71,7 +80,7 @@
         <h2>Skills</h2>
         <div class="grid grid-4" style="margin-top: 28px;">
           <div class="card skill-card">
-            <h3><span class="skill-icon" style="background:#c99a06;">BI</span>Power BI</h3>
+            <h3><span class="skill-icon" style="background:#c99a06; color:#111;">BI</span>Power BI</h3>
             <ul>
               <li>Data modelling (star schema)</li>
               <li>DAX measures, time intelligence</li>
@@ -80,7 +89,7 @@
             </ul>
           </div>
           <div class="card skill-card">
-            <h3><span class="skill-icon" style="background:#1e90ff;">SQL</span>SQL</h3>
+            <h3><span class="skill-icon" style="background:#0a6fd8;">SQL</span>SQL</h3>
             <ul>
               <li>Joins, CTEs, aggregations</li>
               <li>Window functions</li>

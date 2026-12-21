@@ -6,6 +6,8 @@ Source of my portfolio website. Plain HTML, CSS and JavaScript, no build step.
 - `resume.html` – my resume as a web page ("Save as PDF" prints a clean light version)
 - `privacy.html` – privacy, cookies, terms of use and data licences (DRAFT – must be reviewed by a lawyer)
 - `sitemap.xml` – list of pages for search engines
+- `404.html` – page shown for a wrong address (links start with `/portfolio/`)
+- `assets/img/favicon.svg`, `apple-touch-icon.png` – tab icon; `og-image.png` – picture shown when the link is shared
 - `projects/` – one page per project
 - `assets/js/projects.js` – the list of projects shown on the home page (add a new project there)
 - `assets/js/nbp-live.js`, `assets/js/gus-live.js` – live numbers and charts that read data published by my

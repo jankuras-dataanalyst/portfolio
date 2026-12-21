@@ -21,10 +21,11 @@
   --border: rgba(100, 160, 255, 0.12);
   --border-strong: rgba(100, 160, 255, 0.25);
   --accent: #1e90ff;
+  --accent-strong: #0a6fd8; /* button fill: white text 4.9:1 */
   --accent-2: #00d4aa;
   --text: #dce8f5;
   --text-dim: #8aa3c2;
-  --muted: #5a7090;
+  --muted: #7a8fae;
   --up: #ff6b81;
   --down: #2ed3a3;
   --radius: 14px;
@@ -131,8 +132,8 @@ pre.code code { background: none; padding: 0; font-size: 0.82rem; color: var(--t
   transition: all 0.2s; cursor: pointer;
 }
 .btn:hover { text-decoration: none; border-color: var(--accent); background: var(--surface-2); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn-primary:hover { background: #3aa0ff; }
+.btn-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.btn-primary:hover { background: #0862c2; border-color: #0862c2; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .chip {
@@ -263,6 +264,11 @@ a.project-card:hover { text-decoration: none; border-color: var(--accent); trans
   .steps { grid-template-columns: repeat(2, 1fr); }
   .nav a.hide-sm { display: none; }
 }
+@media (max-width: 480px) {
+  .container { width: calc(100% - 32px); }
+  .nav { gap: 0; }
+  .nav a { padding: 7px 8px; font-size: 0.86rem; }
+}
 @media (max-width: 620px) {
   .grid-2, .grid-3, .grid-4, .facts, .kpis, .steps { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
@@ -330,3 +336,19 @@ button.btn { font: inherit; cursor: pointer; }
 .legal { max-width: 780px; }
 .legal h2 { font-size: 1.35rem; margin-top: 36px; }
 .legal .note { margin: 20px 0; }
+
+/* Keyboard navigation: visible focus ring and a "Skip to content" link */
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  padding: 8px 14px; border-radius: 8px; font-weight: 600;
+  background: var(--accent-2); color: #04121f;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
+/* Hero: current job */
+.hero-now { color: var(--text-dim); font-size: 0.98rem; margin: 0; }
+.hero-now strong { color: var(--text); font-weight: 600; }
+
+/* 404 page */
+.not-found { padding: 120px 0 140px; }
