@@ -251,3 +251,58 @@ a.project-card:hover { text-decoration: none; border-color: var(--accent); trans
   .chart-box { height: 300px; }
   .embed { aspect-ratio: 3 / 4; }
 }
+
+/* ---------- Resume page ---------- */
+.resume-head { padding: 72px 0 24px; }
+.resume-head h1 { margin-bottom: 6px; }
+.resume-role { font-size: 1.15rem; font-weight: 600; color: var(--accent-2); margin: 0 0 18px; }
+.resume-head .lead { max-width: 760px; }
+.resume-section { padding: 40px 0; border-top: 1px solid var(--border); }
+.resume-section h2 { font-size: 1.5rem; margin-bottom: 20px; }
+.job { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+       padding: 22px 24px; margin-bottom: 16px; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.job h3 { margin: 0 0 4px; }
+.job-org { color: var(--text-dim); font-size: 0.95rem; }
+.job-date { color: var(--accent-2); font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.job ul { margin: 14px 0 0; padding-left: 18px; color: var(--text-dim); }
+.job li { margin-bottom: 8px; }
+.job li strong { color: var(--text); font-weight: 600; }
+.job p { margin: 12px 0 0; }
+.project-list li { margin-bottom: 12px; }
+.resume-two { gap: 40px; align-items: start; }
+.skill-list { margin: 0; }
+.skill-list dt { font-weight: 600; margin-top: 14px; }
+.skill-list dt:first-child { margin-top: 0; }
+.skill-list dd { margin: 4px 0 0; color: var(--text-dim); }
+button.btn { font: inherit; cursor: pointer; }
+.print-only { display: none; }
+
+/* "Save as PDF" prints the resume on white paper without the menu and buttons */
+@media print {
+  @page { margin: 14mm 14mm; }
+  body { background: #fff !important; color: #111; font-size: 10pt; line-height: 1.4; }
+  body::before, body::after, .topbar, .no-print { display: none !important; }
+  .print-only { display: block; color: #333; margin: 8px 0 0; }
+  .container { width: 100%; }
+  .resume-head { padding: 0 0 8px; }
+  .resume-head h1 { font-size: 24pt; color: #111; }
+  .resume-role { color: #0a6e5c; margin-bottom: 8px; }
+  .lead, .dim, .job ul, .job-org, .skill-list dd { color: #333 !important; font-size: 10pt; }
+  .eyebrow { display: none; }
+  .resume-section { padding: 10px 0; border-top: 1px solid #bbb; }
+  .resume-section h2 { font-size: 13pt; color: #111; margin-bottom: 8px; }
+  .job { background: none; border: 0; padding: 0; margin-bottom: 8px; }
+  .job ul { margin-top: 6px; }
+  .job p { margin-top: 6px; }
+  .skill-list dt { margin-top: 6px; }
+  .resume-two { gap: 24px; }
+  .resume-section h2[style] { margin-top: 14px !important; }
+  .job h3 { font-size: 11pt; color: #111; }
+  .job li { margin-bottom: 2px; }
+  .job-head, h2, h3 { break-after: avoid; }
+  .job li strong, .skill-list dt { color: #111; }
+  .job-date { color: #333; }
+  a { color: #111; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}

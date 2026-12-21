@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume – Jan Kuraś, Data Analyst</title>
+  <meta name="description" content="Resume of Jan Kuraś: 3+ years of work with time-series data at Macrobond, Python, SQL, Power BI and Excel, and a portfolio of five data projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-dot"></span>Jan Kuraś</a>
+      <nav class="nav">
+        <a href="#experience">Experience</a>
+        <a href="#projects" class="hide-sm">Projects</a>
+        <a href="#skills" class="hide-sm">Skills</a>
+        <a href="index.html">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="resume">
+    <section class="resume-head">
+      <div class="container">
+        <span class="eyebrow">Resume</span>
+        <h1>Jan Kuraś</h1>
+        <p class="resume-role">Data Analyst · Szczecin, Poland</p>
+        <p class="lead">
+          3+ years of daily work with economic time-series data at Macrobond: collecting it, checking its quality,
+          automating corrections in Python and querying it in SQL. Before that, accounting and reporting in Excel and SAP.
+          Engineer in cloud solutions, building end-to-end data projects with Python, SQL and Power BI.
+        </p>
+        <div class="btn-row no-print">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
+          <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
+        </div>
+        <p class="print-only small">
+          Portfolio: jankuras-dataanalyst.github.io/portfolio · GitHub: github.com/jankuras-dataanalyst ·
+          LinkedIn: linkedin.com/in/jan-kuraś-773456215
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="resume-section" id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h3>Data Feature Associate</h3>
+              <div class="job-org">Macrobond · Szczecin</div>
+            </div>
+            <div class="job-date">June 2026 – present</div>
+          </div>
+          <ul>
+            <li>Automated vintage data corrections across database time series with <strong>Python / pandas</strong>, improving data quality and reducing manual work.</li>
+            <li>Investigated historical differences between Macrobond and external databases: screened <strong>30,000 series</strong> and isolated <strong>~500</strong> with revisions in the target period. Built a Python script that pulled the data through an API and compared the series using a code mapping I created; coordinated the fixes.</li>
+            <li>Translated business and <strong>data-quality</strong> requirements into technical solutions: defined the logic, followed the development and tested the results with software developers in <strong>Jira</strong>.</li>
+            <li>Started a project to find working data-collection bots for ML-based bot generation: coordinated <strong>~80 bot owners</strong> with Mantis tickets and an Excel status check, narrowing <strong>9,000 bots to ~5,000</strong> confirmed working; supervising the developers building the model.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h3>Data &amp; SDC (RPA) Specialist</h3>
+              <div class="job-org">Macrobond · Szczecin</div>
+            </div>
+            <div class="job-date">June 2023 – June 2026</div>
+          </div>
+          <ul>
+            <li>Developed and maintained data-collection bots (SDCs), also using the JavaScript library Puppeteer to scrape website data and update database time series.</li>
+            <li>Administered and maintained the database, delivering <strong>timely, high-quality</strong> data updates under deadlines.</li>
+            <li>Wrote <strong>SQL queries</strong> to access, clean and structure data for analysis.</li>
+            <li>Led automation, metadata and procedure projects; trained and mentored new employees.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h3>Accountant</h3>
+              <div class="job-org">Metro Global Center Solution · Szczecin</div>
+            </div>
+            <div class="job-date">July 2021 – May 2023</div>
+          </div>
+          <ul>
+            <li>Reconciled and analysed intercompany balances, including posting and clearing.</li>
+            <li>Used <strong>SAP, Excel, Power Query</strong> and Visio for accounting processes, reporting and documentation.</li>
+            <li>Led customer meetings in English; supported onboarding and training of new employees.</li>
+            <li>Represented the company during a <strong>KPMG external audit</strong>, ensuring accurate financial records.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="resume-section" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h3>Data Analyst Portfolio</h3>
+              <div class="job-org">Personal project · <a href="index.html">jankuras-dataanalyst.github.io/portfolio</a></div>
+            </div>
+            <div class="job-date">2026</div>
+          </div>
+          <p class="dim">
+            This website: five end-to-end projects from different industries, each with public code on GitHub.
+            Two of them update themselves automatically, so the charts on the site always show the latest data.
+          </p>
+          <ul class="project-list">
+            <li>
+              <a href="projects/nbp-fx-pipeline.html"><strong>NBP Exchange Rates Pipeline</strong></a> · finance ·
+              automated ETL of 200,000+ NBP exchange rates since 2002 with data validation, SQL models (DuckDB),
+              a daily GitHub Actions schedule and a live Power BI dashboard.
+            </li>
+            <li>
+              <a href="projects/poland-economy-gus.html"><strong>Polish Economy in Numbers (GUS)</strong></a> · public sector ·
+              49 time series reshaped from messy Excel tables of the GUS Statistical Bulletin with pandas,
+              checked against the expected headers, modelled in SQL and refreshed every month.
+            </li>
+            <li>
+              <a href="projects/ecommerce-olist.html"><strong>E-commerce Sales Analysis (Olist)</strong></a> · retail ·
+              9 relational tables (98,000 orders) cleaned into a star schema with SQL; cohort, Pareto and delivery analysis;
+              4-page Power BI report with 22 DAX measures.
+            </li>
+            <li>
+              <a href="projects/apartment-prices.html"><strong>Apartment Prices in Poland</strong></a> · real estate ·
+              195,000 listings from 15 cities analysed with pandas and matplotlib: price drivers, price growth and rental yield.
+            </li>
+            <li>
+              <a href="projects/global-inflation.html"><strong>MacroPortal: Global Inflation Monitor</strong></a> · engineering thesis ·
+              cloud platform with daily World Bank data ingestion (Azure Functions, Blob Storage) and an interactive
+              Power BI report with filters, KPI cards and DAX measures.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION + SKILLS -->
+    <section class="resume-section" id="skills">
+      <div class="container">
+        <div class="grid grid-2 resume-two">
+          <div>
+            <h2>Education</h2>
+            <article class="job">
+              <div class="job-head">
+                <div>
+                  <h3>Engineer, Cloud Solutions</h3>
+                  <div class="job-org">Zachodniopomorska Szkoła Biznesu · Szczecin</div>
+                </div>
+                <div class="job-date">Oct 2022 – Mar 2026</div>
+              </div>
+              <p class="dim small">Thesis: MacroPortal, a cloud platform for macroeconomic data visualisation.</p>
+            </article>
+
+            <h2 style="margin-top: 32px;">Languages</h2>
+            <p class="dim">Polish (native) · English (daily work language)</p>
+          </div>
+
+          <div>
+            <h2>Skills</h2>
+            <dl class="skill-list">
+              <dt>Data &amp; analytics</dt>
+              <dd>Python (pandas, numpy, matplotlib), SQL, Power BI, DAX, Power Query, Excel</dd>
+              <dt>Data engineering</dt>
+              <dd>DuckDB, APIs, web scraping (Puppeteer), GitHub Actions, data validation</dd>
+              <dt>Tools</dt>
+              <dd>Git, SVN, Jira, Mantis, BPMN, SAP, Azure</dd>
+              <dt>Soft skills</dt>
+              <dd>Analytical thinking, clear communication, quick learning, training new colleagues</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container">
+      <span>© 2026 Jan Kuraś</span>
+      <a href="index.html">Back to portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
