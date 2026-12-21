@@ -71,12 +71,21 @@ function formatPeriod(period, quarterly) {
   return months[month - 1] + " " + year;
 }
 
+// Creates <div class="..."> with plain text inside. Text from downloaded files is always
+// inserted as text, never as HTML, so it cannot add code to the page.
+function textDiv(className, text) {
+  const div = document.createElement("div");
+  div.className = className;
+  div.textContent = text;
+  return div;
+}
+
 
 // ---------- KPI tiles ----------
 
 function showKpis() {
   const box = document.getElementById("kpis");
-  box.innerHTML = "";
+  box.replaceChildren();
 
   for (const tile of kpiTiles) {
     const series = findSeries(tile.id);
@@ -101,10 +110,9 @@ function showKpis() {
 
     const element = document.createElement("div");
     element.className = "kpi";
-    element.innerHTML =
-      '<div class="code">' + tile.label + "</div>" +
-      '<div class="rate">' + text + "</div>" +
-      '<div class="chg">' + formatPeriod(series.dates[i], tile.id === "gdp_yoy") + "</div>";
+    element.appendChild(textDiv("code", tile.label));
+    element.appendChild(textDiv("rate", text));
+    element.appendChild(textDiv("chg", formatPeriod(series.dates[i], tile.id === "gdp_yoy")));
     box.appendChild(element);
   }
 
@@ -230,6 +238,6 @@ fetch(gusDataUrl)
     setUpTopicButtons();
   })
   .catch(function () {
-    document.getElementById("kpis").innerHTML = '<p class="dim">Live data is not available right now.</p>';
+    document.getElementById("kpis").replaceChildren(textDiv("dim", "Live data is not available right now."));
     document.getElementById("chart-status").textContent = "The chart could not load the data right now.";
   });

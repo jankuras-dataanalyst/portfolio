@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Resume – Jan Kuraś, Data Analyst</title>
   <meta name="description" content="Resume of Jan Kuraś: 3+ years of work with time-series data at Macrobond, Python, SQL, Power BI and Excel, and a portfolio of five data projects.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -38,7 +37,7 @@
         <div class="btn-row no-print">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
-          <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
+          <button class="btn" type="button" id="print-resume">Save as PDF</button>
         </div>
         <p class="print-only small">
           Portfolio: jankuras-dataanalyst.github.io/portfolio · GitHub: github.com/jankuras-dataanalyst ·
@@ -191,8 +190,9 @@
   <footer class="footer no-print">
     <div class="container">
       <span>© 2026 Jan Kuraś</span>
-      <a href="index.html">Back to portfolio</a>
+      <span><a href="privacy.html">Privacy &amp; cookies</a> · <a href="index.html">Back to portfolio</a></span>
     </div>
   </footer>
+  <script src="assets/js/resume.js"></script>
 </body>
 </html>

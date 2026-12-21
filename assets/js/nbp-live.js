@@ -26,12 +26,21 @@ function formatPercent(value) {
   return text;
 }
 
+// Creates <div class="..."> with plain text inside. Text from downloaded files is always
+// inserted as text, never as HTML, so it cannot add code to the page.
+function textDiv(className, text) {
+  const div = document.createElement("div");
+  div.className = className;
+  div.textContent = text;
+  return div;
+}
+
 
 // ---------- KPI tiles: latest rate and 1-year change ----------
 
 function showLatestRates(data) {
   const box = document.getElementById("kpis");
-  box.innerHTML = "";
+  box.replaceChildren();
 
   for (const code of majorCurrencies) {
     for (const rate of data.rates) {
@@ -47,10 +56,9 @@ function showLatestRates(data) {
 
       const tile = document.createElement("div");
       tile.className = "kpi";
-      tile.innerHTML =
-        '<div class="code">' + code + "/PLN · " + rate.name_en + "</div>" +
-        '<div class="rate">' + rate.mid.toFixed(4) + "</div>" +
-        '<div class="chg ' + changeClass + '">' + formatPercent(rate.change_1y) + " in 1 year</div>";
+      tile.appendChild(textDiv("code", code + "/PLN · " + rate.name_en));
+      tile.appendChild(textDiv("rate", Number(rate.mid).toFixed(4)));
+      tile.appendChild(textDiv("chg " + changeClass, formatPercent(rate.change_1y) + " in 1 year"));
       box.appendChild(tile);
     }
   }
@@ -167,7 +175,7 @@ fetch(dataUrl + "latest_rates.json")
   .then(function (response) { return response.json(); })
   .then(showLatestRates)
   .catch(function () {
-    document.getElementById("kpis").innerHTML = '<p class="dim">Live rates are not available right now.</p>';
+    document.getElementById("kpis").replaceChildren(textDiv("dim", "Live rates are not available right now."));
   });
 
 fetch(dataUrl + "fx_major_daily.json")

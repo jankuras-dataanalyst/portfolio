@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>E-commerce Sales Analysis (Olist) – Jan Kuraś</title>
   <meta name="description" content="SQL analysis and a Power BI dashboard of 98,000 orders from a Brazilian online marketplace: sales, categories, sellers, delivery, reviews and customer retention.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -63,9 +62,15 @@
           (revenue, average order value, late deliveries %, bad reviews %, repeat customers %, retention).
           Four pages: overview, products &amp; sellers, delivery &amp; reviews, and customers with a cohort retention heat map. Slicers for customer state and order date filter every page.
         </p>
-        <div class="embed" style="margin-top: 24px;">
-          <iframe title="E-commerce Sales Dashboard" loading="lazy" allowfullscreen
-            src="https://app.powerbi.com/view?r=eyJrIjoiZDI1MDQ4MjYtYTdjNi00NDQ5LWJlMDQtMTc1ODcyNzEzMTE0IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9"></iframe>
+        <div class="embed" style="margin-top: 24px;" data-src="https://app.powerbi.com/view?r=eyJrIjoiZDI1MDQ4MjYtYTdjNi00NDQ5LWJlMDQtMTc1ODcyNzEzMTE0IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" data-title="E-commerce Sales Dashboard">
+          <div class="embed-consent">
+            <strong>E-commerce Sales Dashboard</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZDI1MDQ4MjYtYTdjNi00NDQ5LWJlMDQtMTc1ODcyNzEzMTE0IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
         </div>
         <p class="dim small" style="margin-top: 10px;">
           Tip: switch pages at the bottom of the report and use the full-screen button in the bottom-right corner.
@@ -185,8 +190,9 @@ ORDER BY a.cohort_month, a.months_after_first_order;</code></pre>
   <footer class="footer">
     <div class="container">
       <span>© 2026 Jan Kuraś</span>
-      <a href="../index.html">Back to portfolio</a>
+      <span><a href="../privacy.html">Privacy &amp; cookies</a> · <a href="../index.html">Back to portfolio</a></span>
     </div>
   </footer>
+  <script src="../assets/js/powerbi-embed.js"></script>
 </body>
 </html>

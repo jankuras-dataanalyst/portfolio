@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NBP Exchange Rates Pipeline – Jan Kuraś</title>
   <meta name="description" content="Automated ETL pipeline for NBP exchange rates and gold prices with SQL models, analysis notebook and a live Power BI dashboard.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -96,9 +95,15 @@
           straight from GitHub. The model is a star schema (Currency and Date dimensions, three fact tables)
           with DAX measures for latest rate, 1D/1M/1Y change, period high/low and annualised volatility.
         </p>
-        <div class="embed">
-          <iframe title="NBP FX Dashboard" loading="lazy" allowfullscreen
-            src="https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9"></iframe>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" data-title="NBP FX Dashboard">
+          <div class="embed-consent">
+            <strong>NBP FX Dashboard</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
         </div>
         <p class="dim small" style="margin-top: 10px;">
           Tip: use the full-screen button in the bottom-right corner of the report.
@@ -216,11 +221,12 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Jan Kuraś</span>
-      <a href="../index.html">Back to portfolio</a>
+      <span><a href="../privacy.html">Privacy &amp; cookies</a> · <a href="../index.html">Back to portfolio</a></span>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="../assets/vendor/chart-4.4.4.umd.js"></script>
   <script src="../assets/js/nbp-live.js"></script>
+  <script src="../assets/js/powerbi-embed.js"></script>
 </body>
 </html>

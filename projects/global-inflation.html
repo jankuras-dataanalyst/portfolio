@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Global Inflation Monitor – Jan Kuraś</title>
   <meta name="description" content="Engineering thesis: cloud data pipeline and Power BI report for six World Bank inflation indicators.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -56,9 +55,15 @@
           (latest value and year-over-year change), slicers for country and year, and a line chart
           of the indicator over time.
         </p>
-        <div class="embed">
-          <iframe title="Global Inflation Monitor" loading="lazy" allowfullscreen
-            src="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&pageName=8d316ad99424a1b903e7&filterPaneEnabled=false"></iframe>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&pageName=8d316ad99424a1b903e7&filterPaneEnabled=false" data-title="Global Inflation Monitor">
+          <div class="embed-consent">
+            <strong>Global Inflation Monitor</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&pageName=8d316ad99424a1b903e7&filterPaneEnabled=false" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
         </div>
         <div class="note" style="margin-top: 18px;">
           The original pipeline ran on Microsoft Azure, which was switched off after the thesis defence.
@@ -136,8 +141,9 @@
   <footer class="footer">
     <div class="container">
       <span>© 2026 Jan Kuraś</span>
-      <a href="../index.html">Back to portfolio</a>
+      <span><a href="../privacy.html">Privacy &amp; cookies</a> · <a href="../index.html">Back to portfolio</a></span>
     </div>
   </footer>
+  <script src="../assets/js/powerbi-embed.js"></script>
 </body>
 </html>
