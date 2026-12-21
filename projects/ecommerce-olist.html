@@ -57,30 +57,19 @@
     <section class="section-tight" id="dashboard">
       <div class="container">
         <span class="eyebrow">Power BI</span>
-        <h2>Dashboard</h2>
+        <h2>Interactive dashboard</h2>
         <p class="dim" style="max-width: 760px;">
           Star schema with Orders, Order Items, Customers and a Date table, plus 22 DAX measures
           (revenue, average order value, late deliveries %, bad reviews %, repeat customers %, retention).
-          Slicers for customer state and order date filter every page.
+          Four pages: overview, products &amp; sellers, delivery &amp; reviews, and customers with a cohort retention heat map. Slicers for customer state and order date filter every page.
         </p>
-        <figure class="figure" style="margin-top: 24px;">
-          <img src="../assets/img/olist/powerbi_overview.png" alt="Power BI overview page: revenue, orders, customers, average order value, average review and late deliveries, with revenue by month" loading="lazy">
-          <figcaption>Overview: 15.7 million BRL of revenue. Black Friday 2017 was the best month.</figcaption>
-        </figure>
-        <div class="grid grid-2" style="margin-top: 28px; gap: 28px;">
-          <figure class="figure">
-            <img src="../assets/img/olist/powerbi_products.png" alt="Power BI page with a table of product categories and a column chart of revenue share by seller group" loading="lazy">
-            <figcaption>Products &amp; sellers: 18 of 74 categories make 80% of revenue; the top 10% of sellers make 67%.</figcaption>
-          </figure>
-          <figure class="figure">
-            <img src="../assets/img/olist/powerbi_delivery.png" alt="Power BI page with the average review by delivery status and a table of delivery performance by state" loading="lazy">
-            <figcaption>Delivery &amp; reviews: on time 4.29 stars, 8+ days late 1.70 stars.</figcaption>
-          </figure>
+        <div class="embed" style="margin-top: 24px;">
+          <iframe title="E-commerce Sales Dashboard" loading="lazy" allowfullscreen
+            src="https://app.powerbi.com/view?r=eyJrIjoiZDI1MDQ4MjYtYTdjNi00NDQ5LWJlMDQtMTc1ODcyNzEzMTE0IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9"></iframe>
         </div>
-        <figure class="figure" style="margin-top: 28px;">
-          <img src="../assets/img/olist/powerbi_customers.png" alt="Power BI page with a cohort retention heat map and customers by state" loading="lazy">
-          <figcaption>Customers: a cohort retention matrix built in SQL. Less than 1% of a cohort orders again in any later month.</figcaption>
-        </figure>
+        <p class="dim small" style="margin-top: 10px;">
+          Tip: switch pages at the bottom of the report and use the full-screen button in the bottom-right corner.
+        </p>
       </div>
     </section>
 
