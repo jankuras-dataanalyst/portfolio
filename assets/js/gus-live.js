@@ -1,0 +1,235 @@
+// Live data on the GUS project page.
+// The pipeline saves data/site/indicators.json to GitHub after every new GUS bulletin,
+// and this script reads that file, so the numbers here change without editing the page.
+
+const gusDataUrl = "https://raw.githubusercontent.com/jankuras-dataanalyst/poland-economy-gus/main/data/site/indicators.json";
+
+// Index series are published as "same period last year = 100".
+// To show them as a % change we subtract 100 (103.5 -> +3.5%).
+const indexSeries = ["cpi_yoy", "real_wage_yoy", "industrial_production_yoy", "retail_sales_yoy", "gdp_yoy"];
+
+// KPI tiles: series id, label, number of decimals, show a + sign
+const kpiTiles = [
+  { id: "cpi_yoy", label: "Inflation (CPI), % y/y", decimals: 1, sign: false },
+  { id: "nbp_reference_rate", label: "NBP reference rate, %", decimals: 2, sign: false },
+  { id: "unemployment_rate", label: "Unemployment rate, %", decimals: 1, sign: false },
+  { id: "wage", label: "Average gross wage, PLN", decimals: 0, sign: false },
+  { id: "real_wage_yoy", label: "Real wages, % y/y", decimals: 1, sign: true },
+  { id: "gdp_yoy", label: "GDP, % y/y (quarter)", decimals: 1, sign: true }
+];
+
+// Chart topics: the buttons above the chart. Each line has a fixed colour.
+const chartTopics = {
+  inflation: [
+    { id: "cpi_yoy", label: "Inflation, % y/y", color: "#338ced" },
+    { id: "nbp_reference_rate", label: "NBP reference rate, %", color: "#e76624" }
+  ],
+  unemployment: [
+    { id: "unemployment_rate", label: "Unemployment rate, %", color: "#338ced" }
+  ],
+  wages: [
+    { id: "real_wage_yoy", label: "Real wage growth, % y/y", color: "#338ced" }
+  ],
+  retail: [
+    { id: "retail_sales_yoy", label: "Retail sales (real), % y/y", color: "#338ced" },
+    { id: "industrial_production_yoy", label: "Industrial production, % y/y", color: "#e76624" }
+  ]
+};
+
+let gusData = null;   // the whole file, loaded once
+let gusChart = null;  // the Chart.js object
+
+
+function findSeries(id) {
+  for (const series of gusData.series) {
+    if (series.id === id) {
+      return series;
+    }
+  }
+  return null;
+}
+
+// value as it should be shown: index series become a % change
+function displayValue(id, value) {
+  if (value === null) {
+    return null;
+  }
+  if (indexSeries.includes(id)) {
+    return Math.round((value - 100) * 10) / 10;
+  }
+  return value;
+}
+
+// "2026-04" -> "Apr 2026", or "Q2 2026" for quarterly series
+function formatPeriod(period, quarterly) {
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const year = period.slice(0, 4);
+  const month = Number(period.slice(5, 7));
+  if (quarterly) {
+    return "Q" + (Math.floor((month - 1) / 3) + 1) + " " + year;
+  }
+  return months[month - 1] + " " + year;
+}
+
+
+// ---------- KPI tiles ----------
+
+function showKpis() {
+  const box = document.getElementById("kpis");
+  box.innerHTML = "";
+
+  for (const tile of kpiTiles) {
+    const series = findSeries(tile.id);
+    if (!series) {
+      continue;
+    }
+
+    // the newest value that is not empty
+    let i = series.values.length - 1;
+    while (i > 0 && series.values[i] === null) {
+      i--;
+    }
+    const value = displayValue(tile.id, series.values[i]);
+
+    let text = value.toLocaleString("en-US", {
+      minimumFractionDigits: tile.decimals,
+      maximumFractionDigits: tile.decimals
+    });
+    if (tile.sign && value > 0) {
+      text = "+" + text;
+    }
+
+    const element = document.createElement("div");
+    element.className = "kpi";
+    element.innerHTML =
+      '<div class="code">' + tile.label + "</div>" +
+      '<div class="rate">' + text + "</div>" +
+      '<div class="chg">' + formatPeriod(series.dates[i], tile.id === "gdp_yoy") + "</div>";
+    box.appendChild(element);
+  }
+
+  document.getElementById("as-of").textContent = gusData.bulletin;
+}
+
+
+// ---------- line chart with topic buttons ----------
+
+function drawChart(topic) {
+  const lines = chartTopics[topic];
+
+  // all months of the first series are the labels; other series are matched by date
+  const labels = findSeries(lines[0].id).dates;
+
+  const datasets = [];
+  for (const line of lines) {
+    const series = findSeries(line.id);
+
+    const valueByDate = {};
+    for (let i = 0; i < series.dates.length; i++) {
+      valueByDate[series.dates[i]] = displayValue(line.id, series.values[i]);
+    }
+
+    const values = [];
+    for (const date of labels) {
+      if (date in valueByDate) {
+        values.push(valueByDate[date]);
+      } else {
+        values.push(null);
+      }
+    }
+
+    datasets.push({
+      label: line.label,
+      data: values,
+      borderColor: line.color,
+      backgroundColor: line.color,
+      borderWidth: 2,
+      pointRadius: 0,
+      pointHoverRadius: 4,
+      spanGaps: true
+    });
+  }
+
+  if (gusChart) {
+    gusChart.destroy();
+  }
+
+  gusChart = new Chart(document.getElementById("gus-chart"), {
+    type: "line",
+    data: { labels: labels, datasets: datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          position: "top",
+          align: "start",
+          labels: { color: "#dce8f5", usePointStyle: true, pointStyle: "line", boxWidth: 24 }
+        },
+        tooltip: {
+          backgroundColor: "#111e35",
+          borderColor: "rgba(100, 160, 255, 0.25)",
+          borderWidth: 1,
+          titleColor: "#dce8f5",
+          bodyColor: "#dce8f5",
+          callbacks: {
+            title: function (items) {
+              return formatPeriod(items[0].label, false);
+            },
+            label: function (item) {
+              return " " + item.dataset.label + ":  " + item.raw;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: "#8aa3c2",
+            maxTicksLimit: 9,
+            maxRotation: 0,
+            callback: function (value) {
+              return labels[value].slice(0, 4);
+            }
+          },
+          grid: { display: false }
+        },
+        y: {
+          ticks: { color: "#8aa3c2" },
+          grid: { color: "rgba(100, 160, 255, 0.08)" }
+        }
+      }
+    }
+  });
+}
+
+function setUpTopicButtons() {
+  const buttons = document.querySelectorAll(".range-btns .filter-btn");
+  for (const button of buttons) {
+    button.addEventListener("click", function () {
+      for (const other of buttons) {
+        other.classList.remove("active");
+      }
+      button.classList.add("active");
+      drawChart(button.dataset.topic);
+    });
+  }
+}
+
+
+// ---------- load the data ----------
+
+fetch(gusDataUrl)
+  .then(function (response) { return response.json(); })
+  .then(function (data) {
+    gusData = data;
+    showKpis();
+    drawChart("inflation");
+    setUpTopicButtons();
+  })
+  .catch(function () {
+    document.getElementById("kpis").innerHTML = '<p class="dim">Live data is not available right now.</p>';
+    document.getElementById("chart-status").textContent = "The chart could not load the data right now.";
+  });

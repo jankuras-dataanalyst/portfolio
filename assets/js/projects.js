@@ -14,6 +14,36 @@ const projects = [
     link: "projects/nbp-fx-pipeline.html"
   },
   {
+    title: "Polish Economy in Numbers (GUS)",
+    industry: "Public sector",
+    description:
+      "49 time series from the GUS Statistical Bulletin (prices, wages, jobs, industry, GDP) " +
+      "reshaped from messy Excel files, modelled in SQL and updated automatically every month.",
+    tools: ["Excel", "Python", "SQL", "GitHub Actions", "Power BI"],
+    status: "live",
+    link: "projects/poland-economy-gus.html"
+  },
+  {
+    title: "E-commerce Sales Analysis (Olist)",
+    industry: "Retail",
+    description:
+      "98k orders from a Brazilian marketplace: sales trends, top categories and sellers, " +
+      "how late delivery hurts reviews and whether customers come back. SQL model + Power BI.",
+    tools: ["SQL", "DuckDB", "Power BI", "DAX"],
+    status: "done",
+    link: "projects/ecommerce-olist.html"
+  },
+  {
+    title: "Apartment Prices in Poland",
+    industry: "Real estate",
+    description:
+      "195k apartment offers from the 15 largest Polish cities: price per m², price growth, " +
+      "what makes a flat expensive and which cities give the best rental yield.",
+    tools: ["Python", "pandas", "matplotlib", "Jupyter"],
+    status: "done",
+    link: "projects/apartment-prices.html"
+  },
+  {
     title: "Global Inflation Monitor",
     industry: "Economics",
     description:
@@ -22,36 +52,6 @@ const projects = [
     tools: ["Power BI", "DAX", "Power Query", "Python", "Azure"],
     status: "done",
     link: "projects/global-inflation.html"
-  },
-  {
-    title: "Polish Economy in Numbers (GUS)",
-    industry: "Public sector",
-    description:
-      "Monthly time series from the GUS Statistical Bulletin: wages, prices, employment " +
-      "and industry, cleaned from Excel and modelled in SQL.",
-    tools: ["Excel", "Python", "SQL", "Power BI"],
-    status: "wip",
-    link: ""
-  },
-  {
-    title: "Apartment Prices in Poland",
-    industry: "Real estate",
-    description:
-      "Analysis of apartment listings in the largest Polish cities: price per m², " +
-      "what drives the price and how cities compare.",
-    tools: ["Python", "pandas", "matplotlib"],
-    status: "wip",
-    link: ""
-  },
-  {
-    title: "E-commerce Sales Analysis (Olist)",
-    industry: "Retail",
-    description:
-      "100k orders from a Brazilian marketplace: sales trends, delivery times, " +
-      "customer reviews and seller performance, answered with SQL and Power BI.",
-    tools: ["SQL", "Power BI"],
-    status: "wip",
-    link: ""
   }
 ];
 

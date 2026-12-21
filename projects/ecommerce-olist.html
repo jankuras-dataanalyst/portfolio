@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Sales Analysis (Olist) – Jan Kuraś</title>
+  <meta name="description" content="SQL analysis and a Power BI dashboard of 98,000 orders from a Brazilian online marketplace: sales, categories, sellers, delivery, reviews and customer retention.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../index.html"><span class="logo-dot"></span>Jan Kuraś</a>
+      <nav class="nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#sql" class="hide-sm">SQL</a>
+        <a href="#findings" class="hide-sm">Findings</a>
+        <a href="../index.html#projects">All projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero">
+      <div class="container">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <div style="margin-top: 22px;">
+          <span class="status status-done">Case study</span>
+        </div>
+        <h1 style="margin-top: 16px;">E-commerce Sales Analysis (Olist)</h1>
+        <p class="lead">
+          Nine raw CSV files from Olist, a Brazilian online marketplace, joined and cleaned with SQL into a
+          star schema, analysed with seven SQL queries and presented in a four-page Power BI dashboard.
+          The questions are the ones an e-commerce manager would ask: what sells, who sells it,
+          does late delivery cost us good reviews, and do customers come back?
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/jankuras-dataanalyst/ecommerce-olist" target="_blank" rel="noopener">View code on GitHub</a>
+          <a class="btn" href="https://github.com/jankuras-dataanalyst/ecommerce-olist/tree/main/sql" target="_blank" rel="noopener">SQL files</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Industry</div><div class="v">Retail / e-commerce</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">97,905 orders, 111,752 items, 3,029 sellers</div></div>
+          <div class="fact"><div class="k">Period</div><div class="v">January 2017 – August 2018</div></div>
+          <div class="fact"><div class="k">Tools</div><div class="v">SQL (DuckDB), Power BI (DAX, Power Query), Python</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="section-tight" id="dashboard">
+      <div class="container">
+        <span class="eyebrow">Power BI</span>
+        <h2>Dashboard</h2>
+        <p class="dim" style="max-width: 760px;">
+          Star schema with Orders, Order Items, Customers and a Date table, plus 22 DAX measures
+          (revenue, average order value, late deliveries %, bad reviews %, repeat customers %, retention).
+          Slicers for customer state and order date filter every page.
+        </p>
+        <figure class="figure" style="margin-top: 24px;">
+          <img src="../assets/img/olist/powerbi_overview.png" alt="Power BI overview page: revenue, orders, customers, average order value, average review and late deliveries, with revenue by month" loading="lazy">
+          <figcaption>Overview: 15.7 million BRL of revenue. Black Friday 2017 was the best month.</figcaption>
+        </figure>
+        <div class="grid grid-2" style="margin-top: 28px; gap: 28px;">
+          <figure class="figure">
+            <img src="../assets/img/olist/powerbi_products.png" alt="Power BI page with a table of product categories and a column chart of revenue share by seller group" loading="lazy">
+            <figcaption>Products &amp; sellers: 18 of 74 categories make 80% of revenue; the top 10% of sellers make 67%.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/olist/powerbi_delivery.png" alt="Power BI page with the average review by delivery status and a table of delivery performance by state" loading="lazy">
+            <figcaption>Delivery &amp; reviews: on time 4.29 stars, 8+ days late 1.70 stars.</figcaption>
+          </figure>
+        </div>
+        <figure class="figure" style="margin-top: 28px;">
+          <img src="../assets/img/olist/powerbi_customers.png" alt="Power BI page with a cohort retention heat map and customers by state" loading="lazy">
+          <figcaption>Customers: a cohort retention matrix built in SQL. Less than 1% of a cohort orders again in any later month.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SQL -->
+    <section class="section" id="sql">
+      <div class="container">
+        <span class="eyebrow">SQL</span>
+        <h2>From 9 raw files to answers</h2>
+        <div class="steps" style="margin-top: 24px;">
+          <div class="step">
+            <h4>Load</h4>
+            <p>Python downloads the dataset and loads the 9 CSV files into DuckDB, an SQL database inside Python.</p>
+          </div>
+          <div class="step">
+            <h4>Clean</h4>
+            <p>SQL keeps only real sales from complete months, removes duplicate reviews and finds the real customer id.</p>
+          </div>
+          <div class="step">
+            <h4>Model</h4>
+            <p>Three tables for Power BI: one row per order, per item and per customer, with delivery delay and cohort month.</p>
+          </div>
+          <div class="step">
+            <h4>Check</h4>
+            <p>No duplicates, and the item totals in the orders and items tables must be equal, or the run stops.</p>
+          </div>
+          <div class="step">
+            <h4>Analyse</h4>
+            <p>Seven queries answer the business questions. Each result is saved as a CSV file that Power BI reads.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 28px;">
+          <h3>Example: cohort retention</h3>
+          <p class="dim">A cohort is all customers whose first order was in the same month. The query counts how many of them ordered again 1, 2, 3 … months later.</p>
+<pre class="code"><code>WITH customer_months AS (
+    SELECT DISTINCT c.customer_id, c.cohort_month,
+           DATE_TRUNC('month', o.purchase_date) AS order_month
+    FROM orders AS o
+    JOIN customers AS c ON c.customer_id = o.customer_id
+),
+cohort_sizes AS (
+    SELECT cohort_month, COUNT(*) AS cohort_customers
+    FROM customers
+    GROUP BY cohort_month
+),
+activity AS (
+    SELECT cohort_month,
+           DATE_DIFF('month', cohort_month, order_month) AS months_after_first_order,
+           COUNT(*) AS active_customers
+    FROM customer_months
+    GROUP BY cohort_month, DATE_DIFF('month', cohort_month, order_month)
+)
+SELECT a.cohort_month, s.cohort_customers, a.months_after_first_order, a.active_customers,
+       ROUND(a.active_customers / s.cohort_customers * 100, 2) AS retention_pct
+FROM activity AS a
+JOIN cohort_sizes AS s ON s.cohort_month = a.cohort_month
+ORDER BY a.cohort_month, a.months_after_first_order;</code></pre>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 24px;">
+          <div class="card">
+            <h3>Other queries</h3>
+            <p class="dim">
+              Monthly sales with <code>LAG</code> and a running total · category Pareto with a cumulative window sum ·
+              review score by delivery delay · performance by state · repeat customers and days to the second order with
+              <code>LEAD</code> · seller concentration with <code>NTILE(10)</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cleaning decisions</h3>
+            <p class="dim">
+              <code>customer_id</code> changes with every order, so the real customer is <code>customer_unique_id</code>
+              (otherwise nobody would look like a returning customer). Canceled orders and the almost empty first and last
+              months are left out. Some orders have two reviews, and only the newest is kept.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section class="section-tight" id="findings">
+      <div class="container">
+        <span class="eyebrow">Findings</span>
+        <h2>What the business should know</h2>
+        <div class="grid grid-2" style="margin-top: 24px;">
+          <div class="card">
+            <h3>Late delivery kills reviews</h3>
+            <p class="dim">On-time orders get 4.29 stars. Orders 8+ days late get 1.70, and 79% of their reviews have 1–2 stars. The gap is much bigger than between the main product categories (3.6 to 4.3 stars).</p>
+          </div>
+          <div class="card">
+            <h3>Distance is the problem</h3>
+            <p class="dim">Most sellers are in São Paulo: delivery there takes 8.7 days, but 20–30 days in the far north. Rio de Janeiro has 12% late orders compared with 4.5% in São Paulo.</p>
+          </div>
+          <div class="card">
+            <h3>Few sellers, few categories</h3>
+            <p class="dim">The top 10% of sellers bring 67% of revenue, and 18 of 74 categories bring 80%. Health &amp; beauty, watches &amp; gifts and bed &amp; bath lead.</p>
+          </div>
+          <div class="card">
+            <h3>Customers do not come back</h3>
+            <p class="dim">Only 3.0% of customers ordered twice, and they bring 5.7% of revenue. Growth came from new customers, so retention is the biggest opportunity.</p>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 28px;">
+          <strong>Skills shown:</strong> joining and cleaning relational data in SQL (CTEs, window functions, CASE),
+          data validation, cohort and Pareto analysis, star-schema modelling, DAX measures and dashboard design in Power BI.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Jan Kuraś</span>
+      <a href="../index.html">Back to portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
