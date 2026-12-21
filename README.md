@@ -4,7 +4,7 @@ Source of my portfolio website. Plain HTML, CSS and JavaScript, no build step.
 
 - `index.html` – home page
 - `resume.html` – my resume as a web page ("Save as PDF" prints a clean light version)
-- `privacy.html` – privacy, cookies, terms of use and data licences (DRAFT – must be reviewed by a lawyer)
+- `privacy.html` – privacy, cookies, terms of use and data licences
 - `sitemap.xml` – list of pages for search engines
 - `404.html` – page shown for a wrong address (links start with `/portfolio/`)
 - `assets/img/favicon.svg`, `apple-touch-icon.png` – tab icon; `og-image.png` – picture shown when the link is shared
