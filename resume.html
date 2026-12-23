@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>Resume – Jan Kuraś, Data Analyst</title>
   <meta name="description" content="Resume of Jan Kuraś: 3+ years of work with time-series data at Macrobond, Python, SQL, Power BI and Excel, and a portfolio of five data projects.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/resume.html">
@@ -23,6 +24,17 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Resume" }
+    ]
+  }
+  </script>
 </head>
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
@@ -137,7 +149,7 @@
             <li>
               <a href="projects/nbp-fx-pipeline.html"><strong>NBP Exchange Rates Pipeline</strong></a> · finance ·
               automated ETL of 200,000+ NBP exchange rates since 2002 with data validation, SQL models (DuckDB),
-              a daily GitHub Actions schedule and a live Power BI dashboard.
+              a daily GitHub Actions schedule and a Power BI dashboard.
             </li>
             <li>
               <a href="projects/poland-economy-gus.html"><strong>Polish Economy in Numbers (GUS)</strong></a> · public sector ·
@@ -146,12 +158,13 @@
             </li>
             <li>
               <a href="projects/ecommerce-olist.html"><strong>E-commerce Sales Analysis (Olist)</strong></a> · retail ·
-              9 relational tables (98,000 orders) cleaned into a star schema with SQL; cohort, Pareto and delivery analysis;
+              8 relational tables (98,000 orders) cleaned into a star schema with SQL; cohort, Pareto and delivery analysis;
               4-page Power BI report with 22 DAX measures.
             </li>
             <li>
               <a href="projects/apartment-prices.html"><strong>Apartment Prices in Poland</strong></a> · real estate ·
-              195,000 listings from 15 cities analysed with pandas and matplotlib: price drivers, price growth and rental yield.
+              195,000 monthly listings (93,000 different flats) from 15 cities analysed with pandas and matplotlib:
+              price drivers, price growth and rental yield.
             </li>
             <li>
               <a href="projects/global-inflation.html"><strong>MacroPortal: Global Inflation Monitor</strong></a> · engineering thesis ·

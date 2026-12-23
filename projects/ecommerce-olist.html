@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>E-commerce Sales Analysis (Olist) – Jan Kuraś</title>
   <meta name="description" content="SQL analysis and a Power BI dashboard of 98,000 orders from a Brazilian online marketplace: sales, categories, sellers, delivery, reviews and customer retention.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/ecommerce-olist.html">
@@ -23,6 +24,17 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "E-commerce Sales Analysis (Olist)" }
+    ]
+  }
+  </script>
 </head>
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +59,7 @@
         </div>
         <h1 class="mt-16">E-commerce Sales Analysis (Olist)</h1>
         <p class="lead">
-          Nine raw CSV files from Olist, a Brazilian online marketplace, joined and cleaned with SQL into a
+          Eight raw CSV files from Olist, a Brazilian online marketplace, joined and cleaned with SQL into a
           star schema, analysed with seven SQL queries and presented in a four-page Power BI dashboard.
           The questions are the ones an e-commerce manager would ask: what sells, who sells it,
           does late delivery cost us good reviews, and do customers come back?
@@ -63,6 +75,10 @@
           <div class="fact"><div class="k">Period</div><div class="v">January 2017 – August 2018</div></div>
           <div class="fact"><div class="k">Tools</div><div class="v">SQL (DuckDB), Power BI (DAX, Power Query), Python</div></div>
         </div>
+        <p class="mt-28 mb-0 dim small">
+          Source: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>
+          (Kaggle), licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, cleaned and summarised by me.
+        </p>
       </div>
     </section>
 
@@ -96,11 +112,11 @@
     <section class="section" id="sql">
       <div class="container">
         <span class="eyebrow">SQL</span>
-        <h2>From 9 raw files to answers</h2>
+        <h2>From 8 raw files to answers</h2>
         <div class="mt-24 steps">
           <div class="step">
             <h3>Load</h3>
-            <p>Python downloads the dataset and loads the 9 CSV files into DuckDB, an SQL database inside Python.</p>
+            <p>Python downloads the dataset and loads 8 CSV files into DuckDB, an SQL database inside Python.</p>
           </div>
           <div class="step">
             <h3>Clean</h3>

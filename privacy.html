@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>Privacy, cookies &amp; terms – Jan Kuraś</title>
   <meta name="description" content="Privacy, cookies and terms of use of the portfolio website of Jan Kuraś.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/privacy.html">
@@ -23,6 +24,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/frame-guard.js" defer></script>
 </head>
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +54,8 @@
 
           <h2>Who is responsible</h2>
           <p>
-            Jan Kuraś, Szczecin, Poland, the owner of this personal portfolio website.
-            Contact: <a href="mailto:j.kuras.j2002@gmail.com">j.kuras.j2002@gmail.com</a>.
+            Jan Kuraś, Szczecin, Poland, runs this personal portfolio website and is the controller of the personal data
+            described on this page. Contact: <a href="mailto:j.kuras.j2002@gmail.com">j.kuras.j2002@gmail.com</a>.
           </p>
 
           <h2>Cookies</h2>
@@ -62,25 +64,27 @@
             That is why there is no cookie banner.
           </p>
           <p>
-            The Power BI reports on the project pages are an exception that you control: they are hosted by Microsoft and
-            load <strong>only after you click "Load the interactive report"</strong>. Once loaded, Microsoft may use cookies
-            or similar technologies inside the report. See the
+            The Power BI reports on the project pages are the only exception, and you decide about it. They are hosted by
+            Microsoft and load <strong>only after you click "Load the interactive report"</strong> or open a report in a new tab.
+            Microsoft then receives your IP address and technical data about your browser, and it may use cookies or similar
+            technologies inside the report. Your choice is not saved: when you reload the page, the report is off again. See the
             <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.
           </p>
 
           <h2>What happens when you visit</h2>
           <ul>
             <li>
-              <strong>Hosting.</strong> The site is hosted on GitHub Pages (GitHub, Inc.). Like every web server,
-              GitHub processes technical data such as your IP address to deliver the pages and protect them from abuse.
-              See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
-            </li>
-            <li>
-              <strong>Fonts and scripts</strong> are served from this website itself. No requests go to Google Fonts or other content networks.
+              <strong>Hosting.</strong> The site is hosted on GitHub Pages (GitHub, Inc.). GitHub logs and stores the IP addresses
+              of visitors for security purposes. I cannot see these logs. The legal basis is my legitimate interest in showing
+              this website in a safe and reliable way (Art. 6(1)(f) GDPR). See the
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
             </li>
             <li>
               <strong>Live data.</strong> The home page and the NBP and GUS project pages download data files from
               <code>raw.githubusercontent.com</code> (also GitHub) to show the newest numbers.
+            </li>
+            <li>
+              <strong>Fonts and scripts</strong> are served from this website itself. No requests go to Google Fonts or other content networks.
             </li>
             <li>
               <strong>Links</strong> to LinkedIn, GitHub, Kaggle and data sources open other websites with their own privacy rules.
@@ -90,39 +94,97 @@
           <h2>If you email me</h2>
           <p>
             I use your email address, name and the content of your message only to reply to you and, if it is about a job,
-            to talk about the recruitment. I do not share it with anyone and I do not add you to any mailing list.
-            The legal basis is my legitimate interest in answering messages and steps taken at your request before a
-            possible contract (Art. 6(1)(f) and 6(1)(b) GDPR). I keep the messages for as long as the conversation needs
-            them and delete them within 12 months after it ends, unless you agree to a longer time. My email is provided by Google (Gmail).
+            to talk about the recruitment. The legal basis is my legitimate interest in answering messages
+            (Art. 6(1)(f) GDPR) or steps taken at your request before a possible contract (Art. 6(1)(b) GDPR).
+            You do not have to give me any data, but without an email address I cannot reply.
+          </p>
+          <p>
+            My email is provided by Google (Gmail). I do not share your message with anyone else and I do not add you to any
+            mailing list. I delete the messages within 12 months after the conversation ends, unless a contract we sign or
+            the law requires me to keep them longer.
+          </p>
+
+          <h2>Data outside the European Union</h2>
+          <p>
+            GitHub, Google and Microsoft may process data in the United States. All three take part in the
+            <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener">EU–U.S. Data Privacy Framework</a>,
+            which the European Commission recognised as giving adequate protection (decision of 10 July 2023), and they also use
+            the standard contractual clauses approved by the Commission.
           </p>
 
           <h2>Your rights</h2>
           <p>
-            You can ask me for access to your data, to correct or delete it, to restrict its use, or object to it,
-            by writing to the email address above. You also have the right to lodge a complaint with the Polish data
-            protection authority, the President of the Personal Data Protection Office
-            (<a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>).
+            You can ask me for access to your data and a copy of it, to correct or delete it, to restrict its use, or to give you
+            the data you sent me in a common file format. You can also object at any time to the use of your data that is based on
+            my legitimate interest. Write to the email address above; I will answer within one month.
+          </p>
+          <p>
+            You also have the right to lodge a complaint with the Polish data protection authority, the President of the
+            Personal Data Protection Office (<a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>).
+            I do not make automated decisions about you and I do not build profiles.
           </p>
 
-          <h2>Content and data sources</h2>
+          <h2>Data sources and licences</h2>
           <p>
-            Texts, analyses and code on this website are my own work. The projects use public data under these terms:
+            The projects use public data, which I cleaned, joined and summarised. The data belongs to its authors:
           </p>
           <ul>
-            <li>Exchange rates and gold prices: National Bank of Poland (NBP), public data from the NBP Web API.</li>
-            <li>Economic indicators: Statistics Poland (GUS), Statistical Bulletin. Source: GUS.</li>
-            <li>Apartment offers: "Apartment Prices in Poland" by Krzysztof Jamroz, Kaggle, Apache License 2.0.</li>
-            <li>E-commerce orders: "Brazilian E-Commerce Public Dataset by Olist", Kaggle, CC BY-NC-SA 4.0 (used for a non-commercial portfolio).</li>
-            <li>Inflation indicators: World Bank, CC BY 4.0.</li>
-            <li>Software: Literata fonts (SIL Open Font License 1.1), Chart.js (MIT License).</li>
+            <li>
+              <strong>Exchange rates and gold prices:</strong> National Bank of Poland (NBP),
+              <a href="https://api.nbp.pl/en.html" target="_blank" rel="noopener">NBP Web API</a>.
+            </li>
+            <li>
+              <strong>Economic indicators:</strong> Statistics Poland (GUS),
+              <a href="https://stat.gov.pl/obszary-tematyczne/inne-opracowania/informacje-o-sytuacji-spoleczno-gospodarczej/" target="_blank" rel="noopener">Statistical Bulletin</a> (in Polish).
+              The number of the newest bulletin and the download date are in
+              <a href="https://github.com/jankuras-dataanalyst/poland-economy-gus/blob/main/data/metadata.json" target="_blank" rel="noopener">this file</a>.
+            </li>
+            <li>
+              <strong>Apartment offers:</strong>
+              <a href="https://www.kaggle.com/datasets/krzysztofjamroz/apartment-prices-in-poland" target="_blank" rel="noopener">Apartment Prices in Poland</a>
+              by Krzysztof Jamroz, Kaggle,
+              <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>.
+            </li>
+            <li>
+              <strong>E-commerce orders:</strong>
+              <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Brazilian E-Commerce Public Dataset by Olist</a>,
+              Kaggle, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
+              I use it for this non-commercial portfolio, and my summaries of it are shared under the same licence.
+            </li>
+            <li>
+              <strong>Inflation in the world:</strong> World Bank,
+              <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W" target="_blank" rel="noopener">World Development Indicators</a> (home page) and
+              <a href="https://www.worldbank.org/en/research/brief/inflation-database" target="_blank" rel="noopener">A Global Database of Inflation</a> (Power BI report),
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+              Citation: Ha, Jongrim, M. Ayhan Kose, and Franziska Ohnsorge (2023). "One-Stop Source: A Global Database of Inflation."
+              <em>Journal of International Money and Finance</em> 137 (October): 102896.
+            </li>
+            <li>
+              <strong>Software used by this website:</strong> Literata fonts (<a href="assets/fonts/OFL.txt">SIL Open Font License 1.1</a>)
+              and Chart.js (<a href="assets/vendor/LICENSE.txt">MIT License</a>).
+            </li>
           </ul>
 
           <h2>Terms of use</h2>
           <ul>
             <li>
-              <strong>Copyright.</strong> Texts, analyses, charts and design on this website are © 2026 Jan Kuraś.
-              You may link to them and quote short parts with a link back to this website. The source code of the projects
-              is published on GitHub under the licence shown in each repository. Third-party data stays under its own licence (see above).
+              <strong>Using the website.</strong> It is free and needs no account. You need a current web browser; the charts and
+              the interactive reports also need JavaScript.
+            </li>
+            <li>
+              <strong>Problems and complaints.</strong> If something does not work or you think that something here breaks your
+              rights, write to me by email. I will answer within 14 days.
+            </li>
+            <li>
+              <strong>Copyright.</strong> Texts, analyses, charts and the design of this website are © 2026 Jan Kuraś.
+              You may link to them and quote short parts with a link back to this website. Please do not use my portrait
+              without my permission. The source code of the projects is published on GitHub under the licence shown in each
+              repository. Third-party data and software stay under their own licences (see above).
+            </li>
+            <li>
+              <strong>Independent website.</strong> This is a private portfolio. It is not connected with, or endorsed by, Macrobond,
+              NBP, GUS, Olist, Kaggle, the World Bank, GitHub, Google or Microsoft. Their names are used only to say where the data
+              comes from and which tools I use.
             </li>
             <li>
               <strong>No advice.</strong> The projects are portfolio work that shows my analytical skills. They are not financial,
@@ -135,6 +197,10 @@
             <li>
               <strong>External links.</strong> Links to other websites are given for convenience. I have no control over their content
               and I am not responsible for it.
+            </li>
+            <li>
+              <strong>Law and changes.</strong> Polish law applies to these terms. They do not limit the rights that the law gives
+              you as a consumer. When I change this page, I update the date at the top.
             </li>
           </ul>
         </div>

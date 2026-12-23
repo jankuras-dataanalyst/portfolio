@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>Jan Kuraś – Data Analyst</title>
   <meta name="description" content="Data Analyst portfolio of Jan Kuraś: Power BI, SQL, Python and Excel projects built on real data, two of them updating automatically.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/">
@@ -23,6 +24,48 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://jankuras-dataanalyst.github.io/#website",
+        "url": "https://jankuras-dataanalyst.github.io/",
+        "name": "Jan Kuraś – Data Analyst",
+        "alternateName": ["Jan Kuraś", "Jan Kuras"],
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://jankuras-dataanalyst.github.io/portfolio/",
+        "url": "https://jankuras-dataanalyst.github.io/portfolio/",
+        "name": "Jan Kuraś – Data Analyst",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://jankuras-dataanalyst.github.io/#website" },
+        "dateCreated": "2026-12-21T00:16:44+01:00",
+        "dateModified": "2026-12-23T23:30:00+01:00",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Jan Kuraś",
+          "alternateName": "Jan Kuras",
+          "description": "Data Analyst from Szczecin, Poland. I turn raw public data into clear answers with Power BI, SQL, Python and Excel.",
+          "url": "https://jankuras-dataanalyst.github.io/portfolio/",
+          "image": "https://jankuras-dataanalyst.github.io/portfolio/assets/img/jan-kuras.webp",
+          "jobTitle": "Data Feature Associate",
+          "worksFor": { "@type": "Organization", "name": "Macrobond" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Szczecin", "addressCountry": "PL" },
+          "knowsAbout": ["Data analysis", "Power BI", "DAX", "SQL", "Python", "pandas", "Microsoft Excel"],
+          "sameAs": [
+            "https://github.com/jankuras-dataanalyst",
+            "https://www.linkedin.com/in/jan-kura%C5%9B-773456215/"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -90,8 +133,9 @@
         <div>
           <h3><a href="projects/nbp-fx-pipeline.html">NBP Exchange Rates Pipeline</a></h3>
           <p class="desc">
-            Automated ETL that downloads every NBP exchange rate and gold price since 2002, checks data quality,
-            models it in SQL and refreshes a live Power BI dashboard every working day.
+            Automated ETL that downloads the official NBP exchange rates (since 2002) and gold prices (since 2013),
+            checks data quality, models it in SQL and publishes fresh files every working day
+            for this website and a Power BI report.
           </p>
           <p class="tools">Python, SQL, DuckDB, GitHub Actions, Power BI</p>
           <a class="more" href="projects/nbp-fx-pipeline.html" aria-label="View project: NBP Exchange Rates Pipeline">View project →</a>
@@ -144,8 +188,8 @@
         <div>
           <h3><a href="projects/apartment-prices.html">Apartment Prices in Poland</a></h3>
           <p class="desc">
-            195k apartment offers from the 15 largest Polish cities: price per m², price growth, what makes a flat
-            expensive and which cities give the best rental yield.
+            93k flats for sale and 38k for rent in the 15 largest Polish cities: price per m², price growth,
+            what makes a flat expensive and which cities give the best rental yield.
           </p>
           <p class="tools">Python, pandas, matplotlib, Jupyter</p>
           <a class="more" href="projects/apartment-prices.html" aria-label="View project: Apartment Prices in Poland">View project →</a>

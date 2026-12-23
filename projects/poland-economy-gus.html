@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>Polish Economy in Numbers (GUS) – Jan Kuraś</title>
   <meta name="description" content="49 time series from the Statistics Poland Statistical Bulletin, cleaned from Excel with pandas, modelled in SQL and shown in Power BI. Updated automatically every month.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/poland-economy-gus.html">
@@ -23,6 +24,17 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Polish Economy in Numbers (GUS)" }
+    ]
+  }
+  </script>
 </head>
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
@@ -90,8 +102,10 @@
           </div>
           <div class="chart-box"><canvas id="gus-chart" role="img" aria-label="Line chart of selected Polish economic indicators since 2010"></canvas></div>
           <p class="mt-10 mb-0 dim small" id="chart-status">
-            Source: Statistics Poland (GUS), Statistical Bulletin, tables 1, 54 and 61.
-            Index series are shown as % change compared with the same month a year earlier.
+            Source: Statistics Poland (GUS), <a href="https://stat.gov.pl/obszary-tematyczne/inne-opracowania/informacje-o-sytuacji-spoleczno-gospodarczej/" target="_blank" rel="noopener">Statistical Bulletin</a>
+            (in Polish), tables 1, 54 and 61, processed by me: index series are shown as % change compared with
+            the same month a year earlier.
+            <a href="https://github.com/jankuras-dataanalyst/poland-economy-gus/blob/main/data/metadata.json" target="_blank" rel="noopener">Bulletin number and download date</a> ·
             <a href="https://github.com/jankuras-dataanalyst/poland-economy-gus/tree/main/data" target="_blank" rel="noopener">Download the data (CSV)</a>
           </p>
         </div>

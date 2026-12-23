@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
   <title>Apartment Prices in Poland – Jan Kuraś</title>
-  <meta name="description" content="Analysis of 195,000 apartment offers for sale and 70,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
+  <meta name="description" content="Analysis of 93,000 flats for sale and 38,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
   <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/apartment-prices.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
   <meta property="og:title" content="Apartment Prices in Poland – Jan Kuraś">
-  <meta property="og:description" content="Analysis of 195,000 apartment offers for sale and 70,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
+  <meta property="og:description" content="Analysis of 93,000 flats for sale and 38,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
   <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/projects/apartment-prices.html">
   <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -23,6 +24,17 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Apartment Prices in Poland" }
+    ]
+  }
+  </script>
 </head>
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
@@ -58,10 +70,14 @@
 
         <div class="facts">
           <div class="fact"><div class="k">Industry</div><div class="v">Real estate</div></div>
-          <div class="fact"><div class="k">Data</div><div class="v">195,568 sale and 70,847 rent offers</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">92,967 flats for sale, 37,941 for rent</div></div>
           <div class="fact"><div class="k">Period</div><div class="v">August 2023 – June 2024, 15 cities</div></div>
           <div class="fact"><div class="k">Tools</div><div class="v">Python, pandas, matplotlib, Jupyter</div></div>
         </div>
+        <p class="mt-28 mb-0 dim small">
+          Source: <a href="https://www.kaggle.com/datasets/krzysztofjamroz/apartment-prices-in-poland" target="_blank" rel="noopener">Apartment Prices in Poland</a>
+          by Krzysztof Jamroz (Kaggle), <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>, joined and cleaned by me.
+        </p>
       </div>
     </section>
 
