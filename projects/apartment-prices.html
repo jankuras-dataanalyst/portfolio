@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Apartment Prices in Poland – Jan Kuraś</title>
   <meta name="description" content="Analysis of 195,000 apartment offers for sale and 70,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
@@ -20,31 +21,30 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="../index.html"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="#findings">Findings</a>
-        <a href="#method" class="hide-sm">Method</a>
-        <a href="../resume.html" class="hide-sm">Resume</a>
-        <a href="../index.html#projects">All projects</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#findings">Findings</a>
+      <a href="#method" class="hide-sm">Method</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="project-hero">
       <div class="container">
         <a class="back" href="../index.html#projects">← All projects</a>
-        <div style="margin-top: 22px;">
-          <span class="status status-done">Case study</span>
+        <div class="mt-22">
+          <span class="status">Case study</span>
         </div>
-        <h1 style="margin-top: 16px;">Apartment Prices in Poland</h1>
+        <h1 class="mt-16">Apartment Prices in Poland</h1>
         <p class="lead">
           Eleven months of apartment offers from the 15 largest Polish cities, saved every month by the
           author of the dataset. I joined the monthly files, cleaned them with pandas and answered
@@ -71,7 +71,7 @@
         <span class="eyebrow">Findings</span>
         <h2>What the offers show</h2>
 
-        <div class="grid grid-2" style="margin-top: 28px; gap: 28px;">
+        <div class="mt-28 grid grid-2">
           <div class="prose">
             <ul>
               <li><strong>Warsaw is 2.7 times as expensive as Radom:</strong> a median of about 16,800 zł per m² vs 6,300 zł.</li>
@@ -81,25 +81,25 @@
             </ul>
           </div>
           <figure class="figure">
-            <img src="../assets/img/apartments/02_price_growth.webp" alt="Line chart of the median asking price per square metre in six big cities, indexed to August 2023" loading="lazy">
+            <img src="../assets/img/apartments/02_price_growth.webp" width="1368" height="651" alt="Line chart of the median asking price per square metre in six big cities, indexed to August 2023" loading="lazy">
             <figcaption>Median asking price per m² in the six biggest cities, August 2023 = 100.</figcaption>
           </figure>
         </div>
 
-        <div class="grid grid-2" style="margin-top: 36px; gap: 28px;">
+        <div class="mt-36 grid grid-2">
           <figure class="figure">
-            <img src="../assets/img/apartments/01_price_per_m2_by_city.webp" alt="Bar chart of the median asking price per square metre in 15 Polish cities" loading="lazy">
+            <img src="../assets/img/apartments/01_price_per_m2_by_city.webp" width="1346" height="789" alt="Bar chart of the median asking price per square metre in 15 Polish cities" loading="lazy">
             <figcaption>Median asking price per m² in each city (newest offer of every apartment).</figcaption>
           </figure>
           <figure class="figure">
-            <img src="../assets/img/apartments/04_rental_yield.webp" alt="Bar chart of gross rental yield by city" loading="lazy">
+            <img src="../assets/img/apartments/04_rental_yield.webp" width="1346" height="789" alt="Bar chart of gross rental yield by city" loading="lazy">
             <figcaption>Gross rental yield: one year of rent as % of the purchase price.</figcaption>
           </figure>
         </div>
 
-        <div class="grid grid-2" style="margin-top: 36px; gap: 28px;">
+        <div class="mt-36 grid grid-2">
           <figure class="figure">
-            <img src="../assets/img/apartments/03_what_drives_price.webp" alt="Bar chart of how much more or less per square metre different types of apartments cost compared with the city median" loading="lazy">
+            <img src="../assets/img/apartments/03_what_drives_price.webp" width="1519" height="819" alt="Bar chart of how much more or less per square metre different types of apartments cost compared with the city median" loading="lazy">
             <figcaption>What makes a flat more expensive, compared with the median of its own city.</figcaption>
           </figure>
           <div class="prose">
@@ -115,8 +115,8 @@
           </div>
         </div>
 
-        <figure class="figure" style="margin-top: 36px; max-width: 720px;">
-          <img src="../assets/img/apartments/06_warsaw_map.webp" alt="Scatter map of Warsaw apartment offers coloured by price per square metre" loading="lazy">
+        <figure class="mt-36 mw-720 figure">
+          <img src="../assets/img/apartments/06_warsaw_map.webp" width="961" height="785" alt="Scatter map of Warsaw apartment offers coloured by price per square metre" loading="lazy">
           <figcaption>Warsaw: every offer drawn at its coordinates and coloured by price per m². The centre is clearly the most expensive.</figcaption>
         </figure>
       </div>
@@ -127,30 +127,30 @@
       <div class="container">
         <span class="eyebrow">Method</span>
         <h2>From 19 monthly files to one clean table</h2>
-        <div class="steps" style="margin-top: 24px;">
+        <div class="mt-24 steps">
           <div class="step">
-            <h4>Download</h4>
+            <h3>Download</h3>
             <p>Python downloads the dataset from Kaggle: one CSV file per month for sale offers and one for rent offers.</p>
           </div>
           <div class="step">
-            <h4>Join</h4>
+            <h3>Join</h3>
             <p>All months are joined into one sale table and one rent table, with the month taken from the file name.</p>
           </div>
           <div class="step">
-            <h4>Clean</h4>
+            <h3>Clean</h3>
             <p>City names with Polish letters, yes/no columns as True/False, price per m² added, duplicate rows removed.</p>
           </div>
           <div class="step">
-            <h4>Deduplicate</h4>
+            <h3>Deduplicate</h3>
             <p>49% of apartments appear in more than one month. For comparisons only the newest offer of each one is kept.</p>
           </div>
           <div class="step">
-            <h4>Analyse</h4>
+            <h3>Analyse</h3>
             <p>A Jupyter notebook answers each question step by step, using medians, not averages, because of luxury outliers.</p>
           </div>
         </div>
 
-        <div class="note" style="margin-top: 28px;">
+        <div class="mt-28 note">
           <strong>Skills shown:</strong> combining many files with pandas, data cleaning, handling repeated observations,
           grouping and comparing within groups, indexing to a base period, simple investment metrics,
           clear charts with matplotlib. Note: these are asking prices, not the final prices at which the flats were sold.
@@ -159,11 +159,9 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
   </footer>
 </body>
 </html>

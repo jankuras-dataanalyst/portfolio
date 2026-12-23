@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NBP Exchange Rates Pipeline – Jan Kuraś</title>
   <meta name="description" content="Automated ETL pipeline for NBP exchange rates and gold prices with SQL models, analysis notebook and a live Power BI dashboard.">
@@ -20,32 +21,31 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="../index.html"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="#live">Live data</a>
-        <a href="#dashboard" class="hide-sm">Dashboard</a>
-        <a href="#findings" class="hide-sm">Findings</a>
-        <a href="../resume.html" class="hide-sm">Resume</a>
-        <a href="../index.html#projects">All projects</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#live">Live data</a>
+      <a href="#dashboard" class="hide-sm">Dashboard</a>
+      <a href="#findings" class="hide-sm">Findings</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="project-hero">
       <div class="container">
         <a class="back" href="../index.html#projects">← All projects</a>
-        <div style="margin-top: 22px;">
+        <div class="mt-22">
           <span class="status status-live">Live data · updated every working day</span>
         </div>
-        <h1 style="margin-top: 16px;">NBP Exchange Rates Pipeline</h1>
+        <h1 class="mt-16">NBP Exchange Rates Pipeline</h1>
         <p class="lead">
           An automated ETL pipeline that collects every exchange rate and gold price published by
           the National Bank of Poland since 2002, checks the data, models it in SQL
@@ -70,11 +70,11 @@
     <section class="section-tight" id="live">
       <div class="container">
         <span class="eyebrow">Live from the pipeline</span>
-        <h2>Major currencies against the zloty</h2>
+        <h2>Major currencies against the złoty</h2>
         <p class="dim">
-          NBP mid rates as of <strong id="as-of">…</strong>. This chart reads the files the pipeline
+          NBP mid rates<span id="as-of" hidden> as of <strong></strong></span>. This chart reads the files the pipeline
           publishes on GitHub, so it changes every day without anyone editing this page.
-          A higher rate means a weaker zloty.
+          A higher rate means a weaker złoty.
         </p>
 
         <div class="kpis" id="kpis"></div>
@@ -82,15 +82,15 @@
         <div class="chart-card">
           <div class="chart-head">
             <strong>Exchange rate, PLN per 1 unit</strong>
-            <div class="range-btns">
-              <button class="filter-btn" data-years="1">1Y</button>
-              <button class="filter-btn active" data-years="5">5Y</button>
-              <button class="filter-btn" data-years="10">10Y</button>
-              <button class="filter-btn" data-years="all">All</button>
+            <div class="range-btns" role="group" aria-label="Period of the chart">
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="1">1Y</button>
+              <button class="filter-btn" type="button" aria-pressed="true" data-years="5">5Y</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="10">10Y</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="all">All</button>
             </div>
           </div>
-          <div class="chart-box"><canvas id="fx-chart" aria-label="Line chart of EUR, USD, CHF and GBP against PLN"></canvas></div>
-          <p class="dim small" id="chart-status" style="margin: 10px 0 0;">
+          <div class="chart-box"><canvas id="fx-chart" role="img" aria-label="Line chart of EUR, USD, CHF and GBP against PLN"></canvas></div>
+          <p class="mt-10 mb-0 dim small" id="chart-status">
             Source: National Bank of Poland, table A.
             <a href="https://github.com/jankuras-dataanalyst/nbp-fx-pipeline/tree/main/data/exports" target="_blank" rel="noopener">Download the data (CSV)</a>
           </p>
@@ -103,7 +103,7 @@
       <div class="container">
         <span class="eyebrow">Power BI</span>
         <h2>Interactive dashboard</h2>
-        <p class="dim" style="max-width: 760px;">
+        <p class="mw-760 dim">
           Three pages: an overview of the major currencies, a currency explorer for any of the
           quoted currencies and period, and gold in PLN vs USD. The report reads the pipeline's CSV files
           straight from GitHub. The model is a star schema (Currency and Date dimensions, three fact tables)
@@ -119,7 +119,7 @@
               <a href="../privacy.html">privacy</a></p>
           </div>
         </div>
-        <p class="dim small" style="margin-top: 10px;">
+        <p class="mt-10 dim small">
           Tip: use the full-screen button in the bottom-right corner of the report.
         </p>
       </div>
@@ -130,25 +130,25 @@
       <div class="container">
         <span class="eyebrow">How it works</span>
         <h2>From the NBP API to the dashboard</h2>
-        <div class="steps" style="margin-top: 24px;">
+        <div class="mt-24 steps">
           <div class="step">
-            <h4>Extract</h4>
+            <h3>Extract</h3>
             <p>Python downloads rates from the NBP Web API in 93-day chunks (the API limit), with retries.</p>
           </div>
           <div class="step">
-            <h4>Transform</h4>
+            <h3>Transform</h3>
             <p>JSON is flattened into one tidy table: date, currency, rate. Two historical API formats are handled.</p>
           </div>
           <div class="step">
-            <h4>Validate</h4>
+            <h3>Validate</h3>
             <p>Checks for duplicates, missing values, impossible jumps and stale data stop a bad run before it is saved.</p>
           </div>
           <div class="step">
-            <h4>Model in SQL</h4>
+            <h3>Model in SQL</h3>
             <p>DuckDB SQL builds the reporting tables: latest rates, monthly summary, volatility, yearly change.</p>
           </div>
           <div class="step">
-            <h4>Publish</h4>
+            <h3>Publish</h3>
             <p>GitHub Actions runs it every working day and commits the new files. Power BI and this page read them.</p>
           </div>
         </div>
@@ -159,42 +159,42 @@
     <section class="section" id="findings">
       <div class="container">
         <span class="eyebrow">Analysis</span>
-        <h2>25 years of the Polish zloty: what the data shows</h2>
-        <p class="dim" style="max-width: 760px;">
+        <h2>25 years of the Polish złoty: what the data shows</h2>
+        <p class="mw-760 dim">
           With the full history in one place I analysed it in a Jupyter notebook (pandas + matplotlib).
           Numbers below use data up to 18 December 2026.
         </p>
 
-        <div class="grid grid-2" style="margin-top: 28px; gap: 28px;">
+        <div class="mt-28 grid grid-2">
           <div class="prose">
             <ul>
-              <li><strong>The Swiss franc doubled</strong> against the zloty since 2002 (+100%). The euro rose about 25%, and the pound is cheaper than in 2002.</li>
+              <li><strong>The Swiss franc doubled</strong> against the złoty since 2002 (+100%). The euro rose about 25%, and the pound is cheaper than in 2002.</li>
               <li><strong>The 2008–09 crisis was by far the worst episode:</strong> within seven months the dollar became 84% and the franc 59% more expensive. COVID moved every major currency by less than 10%.</li>
               <li><strong>The biggest one-day move in 25 years:</strong> CHF +16.5% on 15 January 2015, when the Swiss central bank removed the EUR/CHF floor.</li>
               <li><strong>Major currencies move together</strong> against PLN (correlation 0.62–0.82), so keeping savings in EUR, USD and CHF spreads currency risk only partly.</li>
-              <li><strong>Gold rose 2.2× in USD but 3.0× in PLN</strong> since 2013. The difference is the dollar becoming about 35% more expensive in zloty.</li>
+              <li><strong>Gold rose 2.2× in USD but 3.0× in PLN</strong> since 2013. The difference is the dollar becoming about 35% more expensive in złoty.</li>
             </ul>
           </div>
           <figure class="figure">
-            <img src="../assets/img/nbp/03_crisis_impact.webp" alt="Bar chart: how much each major currency rose against PLN during the 2008 crisis, COVID and the 2022 war" loading="lazy">
-            <figcaption>Peak increase of each currency during three crises, compared with the last rate before the crisis.</figcaption>
+            <img src="../assets/img/nbp/03_crisis_impact.webp" width="1522" height="679" alt="Bar chart: how much EUR, USD, CHF and GBP rose against PLN during the 2008 financial crisis, the euro-area debt crisis, COVID-19 and the war in Ukraine" loading="lazy">
+            <figcaption>Peak increase of each currency during four crises, compared with the last rate before each crisis.</figcaption>
           </figure>
         </div>
 
-        <div class="grid grid-2" style="margin-top: 36px; gap: 28px;">
+        <div class="mt-36 grid grid-2">
           <figure class="figure">
-            <img src="../assets/img/nbp/06_chf_case.webp" alt="Line chart of CHF/PLN with the 2008 low, the 2015 jump and today's level marked" loading="lazy">
-            <figcaption>The franc case: from 1.96 PLN (July 2008) to 4.26 PLN (16 January 2015) and about 4.78 PLN today.</figcaption>
+            <img src="../assets/img/nbp/06_chf_case.webp" width="1527" height="658" alt="Line chart of CHF/PLN with the 2008 low, the 2015 jump and the December 2026 level marked" loading="lazy">
+            <figcaption>The franc case: from 1.96 PLN in July 2008 to 4.78 PLN in December 2026, with a jump of 19% in two days of January 2015.</figcaption>
           </figure>
           <figure class="figure">
-            <img src="../assets/img/nbp/07_gold_pln_vs_usd.webp" alt="Line chart of the gold price indexed to 100 in PLN and in USD since 2013" loading="lazy">
-            <figcaption>Gold in PLN vs USD (2013 = 100). The gap between the lines is the effect of a weaker zloty.</figcaption>
+            <img src="../assets/img/nbp/07_gold_pln_vs_usd.webp" width="1484" height="679" alt="Line chart of the gold price indexed to 100 in PLN and in USD since 2013" loading="lazy">
+            <figcaption>Gold in PLN vs USD (2013 = 100). The gap between the lines is the effect of a weaker złoty.</figcaption>
           </figure>
         </div>
 
-        <figure class="figure" style="margin-top: 36px;">
-          <img src="../assets/img/nbp/08_yearly_heatmap.webp" alt="Heatmap of yearly percentage change of major currencies against PLN" loading="lazy">
-          <figcaption>Yearly change of each currency against PLN. Red years were bad for the zloty.</figcaption>
+        <figure class="mt-36 figure">
+          <img src="../assets/img/nbp/08_yearly_heatmap.webp" width="1722" height="670" alt="Heatmap of yearly percentage change of major currencies against PLN" loading="lazy">
+          <figcaption>Yearly change of each currency against PLN. Red years were bad for the złoty.</figcaption>
         </figure>
       </div>
     </section>
@@ -204,7 +204,7 @@
       <div class="container">
         <span class="eyebrow">Data quality</span>
         <h2>Problems found in the source data</h2>
-        <div class="grid grid-2" style="margin-top: 24px;">
+        <div class="mt-24 grid grid-2">
           <div class="card">
             <h3>Two API formats</h3>
             <p class="dim">Tables up to April 2004 use an older structure. The first full download failed on the schema check, so the transform now supports both formats and still stops on anything unknown.</p>
@@ -223,7 +223,7 @@
           </div>
         </div>
 
-        <div class="note" style="margin-top: 28px;">
+        <div class="mt-28 note">
           <strong>Skills shown:</strong> API data collection, data cleaning and validation, SQL window functions
           (LAG, rolling volatility, ASOF JOIN), automation with GitHub Actions, data modelling and DAX in Power BI,
           exploratory analysis in pandas.
@@ -232,11 +232,9 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
   </footer>
 
   <script src="../assets/vendor/chart-4.4.4.umd.js"></script>

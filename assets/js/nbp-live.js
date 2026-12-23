@@ -4,19 +4,32 @@
 
 const dataUrl = "https://raw.githubusercontent.com/jankuras-dataanalyst/nbp-fx-pipeline/main/data/exports/site/";
 
+// Colours are read from the page's stylesheet (CSS variables), so the chart follows the site's design.
+function cssValue(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.locale = "en-GB";   // decimal points also in a browser set to another language
+
 const majorCurrencies = ["EUR", "USD", "CHF", "GBP"];
 
 // one fixed colour per currency (it never changes when the range changes)
 const currencyColors = {
-  EUR: "#338ced",
-  USD: "#e76624",
-  CHF: "#00a888",
-  GBP: "#d28e05"
+  EUR: cssValue("--prussian"),
+  USD: cssValue("--grey"),
+  CHF: cssValue("--carmine"),
+  GBP: cssValue("--ochre")
 };
 
 let fxData = null;   // the whole history, loaded once
 let fxChart = null;  // the Chart.js object
 
+
+// "2026-12-22" -> "22 December 2026"
+function formatDay(date) {
+  return new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
 
 function formatPercent(value) {
   let text = (value * 100).toFixed(2) + "%";
@@ -48,7 +61,7 @@ function showLatestRates(data) {
         continue;
       }
 
-      // a higher rate means a weaker zloty
+      // a higher rate means a weaker złoty
       let changeClass = "down";
       if (rate.change_1y > 0) {
         changeClass = "up";
@@ -63,7 +76,9 @@ function showLatestRates(data) {
     }
   }
 
-  document.getElementById("as-of").textContent = data.as_of;
+  const asOf = document.getElementById("as-of");
+  asOf.querySelector("strong").textContent = formatDay(data.as_of);
+  asOf.hidden = false;
 }
 
 
@@ -74,8 +89,29 @@ function getStartDate(years) {
     return "0000-00-00";
   }
   const lastDate = new Date(fxData.dates[fxData.dates.length - 1]);
-  lastDate.setFullYear(lastDate.getFullYear() - Number(years));
+  lastDate.setUTCFullYear(lastDate.getUTCFullYear() - Number(years));
   return lastDate.toISOString().slice(0, 10);
+}
+
+// The labels under the chart: the first day of every year (or of every month when one year is shown).
+// Chart.js leaves out every second or third one when the screen is narrow.
+function firstDays(dates, years) {
+  const length = years === "1" ? 7 : 4;   // compare "2026-12" or "2026"
+  const ticks = [];
+  for (let i = 0; i < dates.length; i++) {
+    const before = i > 0 ? dates[i - 1] : "";
+    if (dates[i].slice(0, length) !== before.slice(0, length) && (i > 0 || years === "all")) {
+      ticks.push({ value: i });
+    }
+  }
+  return ticks;
+}
+
+function tickLabel(date, years) {
+  if (years === "1") {
+    return new Date(date).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+  }
+  return date.slice(0, 4);
 }
 
 function drawChart(years) {
@@ -125,15 +161,18 @@ function drawChart(years) {
         legend: {
           position: "top",
           align: "start",
-          labels: { color: "#dce8f5", usePointStyle: true, pointStyle: "line", boxWidth: 24 }
+          labels: { color: cssValue("--ink"), usePointStyle: true, pointStyle: "line", boxWidth: 24 }
         },
         tooltip: {
-          backgroundColor: "#111e35",
-          borderColor: "rgba(100, 160, 255, 0.25)",
+          backgroundColor: cssValue("--paper"),
+          borderColor: cssValue("--ink"),
           borderWidth: 1,
-          titleColor: "#dce8f5",
-          bodyColor: "#dce8f5",
+          titleColor: cssValue("--ink"),
+          bodyColor: cssValue("--ink"),
           callbacks: {
+            title: function (items) {
+              return formatDay(items[0].label);
+            },
             label: function (item) {
               return " " + item.dataset.label + "/PLN  " + Number(item.raw).toFixed(4);
             }
@@ -142,13 +181,23 @@ function drawChart(years) {
       },
       scales: {
         x: {
-          ticks: { color: "#8aa3c2", maxTicksLimit: 8, maxRotation: 0 },
-          grid: { display: false }
+          afterBuildTicks: function (axis) {
+            axis.ticks = firstDays(labels, years);
+          },
+          ticks: {
+            color: cssValue("--ink-2"),
+            maxRotation: 0,
+            autoSkipPadding: 14,
+            callback: function (index) {
+              return tickLabel(labels[index], years);
+            }
+          },
+          grid: { drawOnChartArea: false, color: cssValue("--rule") }
         },
         y: {
-          ticks: { color: "#8aa3c2" },
-          grid: { color: "rgba(100, 160, 255, 0.08)" },
-          title: { display: true, text: "PLN per 1 unit", color: "#8aa3c2" }
+          ticks: { color: cssValue("--ink-2") },
+          grid: { color: cssValue("--rule") },
+          title: { display: true, text: "PLN per 1 unit", color: cssValue("--ink-2") }
         }
       }
     }
@@ -160,9 +209,8 @@ function setUpRangeButtons() {
   for (const button of buttons) {
     button.addEventListener("click", function () {
       for (const other of buttons) {
-        other.classList.remove("active");
+        other.setAttribute("aria-pressed", other === button);
       }
-      button.classList.add("active");
       drawChart(button.dataset.years);
     });
   }
@@ -172,19 +220,30 @@ function setUpRangeButtons() {
 // ---------- load everything ----------
 
 fetch(dataUrl + "latest_rates.json")
-  .then(function (response) { return response.json(); })
+  .then(function (response) {
+    if (!response.ok) { throw new Error("HTTP " + response.status); }
+    return response.json();
+  })
   .then(showLatestRates)
   .catch(function () {
     document.getElementById("kpis").replaceChildren(textDiv("dim", "Live rates are not available right now."));
   });
 
 fetch(dataUrl + "fx_major_daily.json")
-  .then(function (response) { return response.json(); })
+  .then(function (response) {
+    if (!response.ok) { throw new Error("HTTP " + response.status); }
+    return response.json();
+  })
   .then(function (data) {
     fxData = data;
+    return document.fonts.ready;   // the labels on the chart use the font of the page
+  })
+  .then(function () {
     drawChart("5");
     setUpRangeButtons();
   })
   .catch(function () {
-    document.getElementById("chart-status").textContent = "The chart could not load the data right now.";
+    document.querySelector(".chart-box").hidden = true;
+    document.querySelector(".range-btns").hidden = true;
+    document.getElementById("chart-status").textContent = "The chart could not load the data right now. Please try again later.";
   });

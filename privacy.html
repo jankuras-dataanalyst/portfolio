@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy, cookies &amp; terms – Jan Kuraś</title>
   <meta name="description" content="Privacy, cookies and terms of use of the portfolio website of Jan Kuraś.">
@@ -20,131 +21,130 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="index.html"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="index.html#projects">Projects</a>
-        <a href="resume.html">Resume</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="index.html#projects">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="section-tight">
-      <div class="container prose legal">
-        <span class="eyebrow">Legal</span>
-        <h1>Privacy, cookies &amp; terms</h1>
-        <p class="dim">Last updated: 21 December 2026</p>
+      <div class="container">
+        <div class="prose legal">
+          <span class="eyebrow">Legal</span>
+          <h1>Privacy, cookies &amp; terms</h1>
+          <p class="dim">Last updated: 23 December 2026</p>
 
-        <div class="note">
-          <strong>In short:</strong> this website does not use cookies, analytics or any tracking, and it has no forms.
-          I do not collect information about visitors. The only personal data I handle is what you send me
-          yourself by email.
+          <div class="note">
+            <strong>In short:</strong> this website does not use cookies, analytics or any tracking, and it has no forms.
+            I do not collect information about visitors. The only personal data I handle is what you send me
+            yourself by email.
+          </div>
+
+          <h2>Who is responsible</h2>
+          <p>
+            Jan Kuraś, Szczecin, Poland, the owner of this personal portfolio website.
+            Contact: <a href="mailto:j.kuras.j2002@gmail.com">j.kuras.j2002@gmail.com</a>.
+          </p>
+
+          <h2>Cookies</h2>
+          <p>
+            This website does not set any cookies and does not store anything in your browser (no local storage).
+            That is why there is no cookie banner.
+          </p>
+          <p>
+            The Power BI reports on the project pages are an exception that you control: they are hosted by Microsoft and
+            load <strong>only after you click "Load the interactive report"</strong>. Once loaded, Microsoft may use cookies
+            or similar technologies inside the report. See the
+            <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.
+          </p>
+
+          <h2>What happens when you visit</h2>
+          <ul>
+            <li>
+              <strong>Hosting.</strong> The site is hosted on GitHub Pages (GitHub, Inc.). Like every web server,
+              GitHub processes technical data such as your IP address to deliver the pages and protect them from abuse.
+              See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+            </li>
+            <li>
+              <strong>Fonts and scripts</strong> are served from this website itself. No requests go to Google Fonts or other content networks.
+            </li>
+            <li>
+              <strong>Live data.</strong> The home page and the NBP and GUS project pages download data files from
+              <code>raw.githubusercontent.com</code> (also GitHub) to show the newest numbers.
+            </li>
+            <li>
+              <strong>Links</strong> to LinkedIn, GitHub, Kaggle and data sources open other websites with their own privacy rules.
+            </li>
+          </ul>
+
+          <h2>If you email me</h2>
+          <p>
+            I use your email address, name and the content of your message only to reply to you and, if it is about a job,
+            to talk about the recruitment. I do not share it with anyone and I do not add you to any mailing list.
+            The legal basis is my legitimate interest in answering messages and steps taken at your request before a
+            possible contract (Art. 6(1)(f) and 6(1)(b) GDPR). I keep the messages for as long as the conversation needs
+            them and delete them within 12 months after it ends, unless you agree to a longer time. My email is provided by Google (Gmail).
+          </p>
+
+          <h2>Your rights</h2>
+          <p>
+            You can ask me for access to your data, to correct or delete it, to restrict its use, or object to it,
+            by writing to the email address above. You also have the right to lodge a complaint with the Polish data
+            protection authority, the President of the Personal Data Protection Office
+            (<a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>).
+          </p>
+
+          <h2>Content and data sources</h2>
+          <p>
+            Texts, analyses and code on this website are my own work. The projects use public data under these terms:
+          </p>
+          <ul>
+            <li>Exchange rates and gold prices: National Bank of Poland (NBP), public data from the NBP Web API.</li>
+            <li>Economic indicators: Statistics Poland (GUS), Statistical Bulletin. Source: GUS.</li>
+            <li>Apartment offers: "Apartment Prices in Poland" by Krzysztof Jamroz, Kaggle, Apache License 2.0.</li>
+            <li>E-commerce orders: "Brazilian E-Commerce Public Dataset by Olist", Kaggle, CC BY-NC-SA 4.0 (used for a non-commercial portfolio).</li>
+            <li>Inflation indicators: World Bank, CC BY 4.0.</li>
+            <li>Software: Literata fonts (SIL Open Font License 1.1), Chart.js (MIT License).</li>
+          </ul>
+
+          <h2>Terms of use</h2>
+          <ul>
+            <li>
+              <strong>Copyright.</strong> Texts, analyses, charts and design on this website are © 2026 Jan Kuraś.
+              You may link to them and quote short parts with a link back to this website. The source code of the projects
+              is published on GitHub under the licence shown in each repository. Third-party data stays under its own licence (see above).
+            </li>
+            <li>
+              <strong>No advice.</strong> The projects are portfolio work that shows my analytical skills. They are not financial,
+              investment, real estate or any other professional advice. Do not make decisions based only on them.
+            </li>
+            <li>
+              <strong>No warranty.</strong> I take care to process the data correctly, but I cannot guarantee that it is complete,
+              accurate or up to date. Live data depends on the NBP and GUS services and may be late or unavailable.
+            </li>
+            <li>
+              <strong>External links.</strong> Links to other websites are given for convenience. I have no control over their content
+              and I am not responsible for it.
+            </li>
+          </ul>
         </div>
-
-        <h2>Who is responsible</h2>
-        <p>
-          Jan Kuraś, Szczecin, Poland, the owner of this personal portfolio website.
-          Contact: <a href="mailto:j.kuras.j2002@gmail.com">j.kuras.j2002@gmail.com</a>.
-        </p>
-
-        <h2>Cookies</h2>
-        <p>
-          This website does not set any cookies and does not store anything in your browser (no local storage).
-          That is why there is no cookie banner.
-        </p>
-        <p>
-          The Power BI reports on the project pages are an exception that you control: they are hosted by Microsoft and
-          load <strong>only after you click "Load the interactive report"</strong>. Once loaded, Microsoft may use cookies
-          or similar technologies inside the report. See the
-          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.
-        </p>
-
-        <h2>What happens when you visit</h2>
-        <ul>
-          <li>
-            <strong>Hosting.</strong> The site is hosted on GitHub Pages (GitHub, Inc.). Like every web server,
-            GitHub processes technical data such as your IP address to deliver the pages and protect them from abuse.
-            See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
-          </li>
-          <li>
-            <strong>Fonts and scripts</strong> are served from this website itself. No requests go to Google Fonts or other content networks.
-          </li>
-          <li>
-            <strong>Live data.</strong> The NBP and GUS project pages download data files from
-            <code>raw.githubusercontent.com</code> (also GitHub) to show the newest numbers.
-          </li>
-          <li>
-            <strong>Links</strong> to LinkedIn, GitHub, Kaggle and data sources open other websites with their own privacy rules.
-          </li>
-        </ul>
-
-        <h2>If you email me</h2>
-        <p>
-          I use your email address, name and the content of your message only to reply to you and, if it is about a job,
-          to talk about the recruitment. I do not share it with anyone and I do not add you to any mailing list.
-          The legal basis is my legitimate interest in answering messages and steps taken at your request before a
-          possible contract (Art. 6(1)(f) and 6(1)(b) GDPR). I keep the messages for as long as the conversation needs
-          them and delete them within 12 months after it ends, unless you agree to a longer time. My email is provided by Google (Gmail).
-        </p>
-
-        <h2>Your rights</h2>
-        <p>
-          You can ask me for access to your data, to correct or delete it, to restrict its use, or object to it,
-          by writing to the email address above. You also have the right to lodge a complaint with the Polish data
-          protection authority, the President of the Personal Data Protection Office
-          (<a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>).
-        </p>
-
-        <h2>Content and data sources</h2>
-        <p>
-          Texts, analyses and code on this website are my own work. The projects use public data under these terms:
-        </p>
-        <ul>
-          <li>Exchange rates and gold prices: National Bank of Poland (NBP), public data from the NBP Web API.</li>
-          <li>Economic indicators: Statistics Poland (GUS), Statistical Bulletin. Source: GUS.</li>
-          <li>Apartment offers: "Apartment Prices in Poland" by Krzysztof Jamroz, Kaggle, Apache License 2.0.</li>
-          <li>E-commerce orders: "Brazilian E-Commerce Public Dataset by Olist", Kaggle, CC BY-NC-SA 4.0 (used for a non-commercial portfolio).</li>
-          <li>Inflation indicators: World Bank, CC BY 4.0.</li>
-          <li>Software: Inter font (SIL Open Font License 1.1), Chart.js (MIT License).</li>
-        </ul>
-
-        <h2>Terms of use</h2>
-        <ul>
-          <li>
-            <strong>Copyright.</strong> Texts, analyses, charts and design on this website are © 2026 Jan Kuraś.
-            You may link to them and quote short parts with a link back to this website. The source code of the projects
-            is published on GitHub under the licence shown in each repository. Third-party data stays under its own licence (see above).
-          </li>
-          <li>
-            <strong>No advice.</strong> The projects are portfolio work that shows my analytical skills. They are not financial,
-            investment, real estate or any other professional advice. Do not make decisions based only on them.
-          </li>
-          <li>
-            <strong>No warranty.</strong> I take care to process the data correctly, but I cannot guarantee that it is complete,
-            accurate or up to date. Live data depends on the NBP and GUS services and may be late or unavailable.
-          </li>
-          <li>
-            <strong>External links.</strong> Links to other websites are given for convenience. I have no control over their content
-            and I am not responsible for it.
-          </li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <a href="index.html">Back to portfolio</a>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="privacy.html">Privacy &amp; terms</a> · <a href="index.html">Back to portfolio</a></span>
   </footer>
 </body>
 </html>

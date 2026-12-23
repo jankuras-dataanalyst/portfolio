@@ -4,6 +4,14 @@
 
 const gusDataUrl = "https://raw.githubusercontent.com/jankuras-dataanalyst/poland-economy-gus/main/data/site/indicators.json";
 
+// Colours are read from the page's stylesheet (CSS variables), so the chart follows the site's design.
+function cssValue(name) {
+  return getComputedStyle(document.body).getPropertyValue(name).trim();
+}
+
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.locale = "en-GB";   // decimal points also in a browser set to another language
+
 // Index series are published as "same period last year = 100".
 // To show them as a % change we subtract 100 (103.5 -> +3.5%).
 const indexSeries = ["cpi_yoy", "real_wage_yoy", "industrial_production_yoy", "retail_sales_yoy", "gdp_yoy"];
@@ -21,18 +29,18 @@ const kpiTiles = [
 // Chart topics: the buttons above the chart. Each line has a fixed colour.
 const chartTopics = {
   inflation: [
-    { id: "cpi_yoy", label: "Inflation, % y/y", color: "#338ced" },
-    { id: "nbp_reference_rate", label: "NBP reference rate, %", color: "#e76624" }
+    { id: "cpi_yoy", label: "Inflation, % y/y", color: cssValue("--prussian") },
+    { id: "nbp_reference_rate", label: "NBP reference rate, %", color: cssValue("--grey") }
   ],
   unemployment: [
-    { id: "unemployment_rate", label: "Unemployment rate, %", color: "#338ced" }
+    { id: "unemployment_rate", label: "Unemployment rate, %", color: cssValue("--prussian") }
   ],
   wages: [
-    { id: "real_wage_yoy", label: "Real wage growth, % y/y", color: "#338ced" }
+    { id: "real_wage_yoy", label: "Real wage growth, % y/y", color: cssValue("--prussian") }
   ],
   retail: [
-    { id: "retail_sales_yoy", label: "Retail sales (real), % y/y", color: "#338ced" },
-    { id: "industrial_production_yoy", label: "Industrial production, % y/y", color: "#e76624" }
+    { id: "retail_sales_yoy", label: "Retail sales (real), % y/y", color: cssValue("--prussian") },
+    { id: "industrial_production_yoy", label: "Industrial production, % y/y", color: cssValue("--grey") }
   ]
 };
 
@@ -100,7 +108,7 @@ function showKpis() {
     }
     const value = displayValue(tile.id, series.values[i]);
 
-    let text = value.toLocaleString("en-US", {
+    let text = value.toLocaleString("en-GB", {
       minimumFractionDigits: tile.decimals,
       maximumFractionDigits: tile.decimals
     });
@@ -116,7 +124,10 @@ function showKpis() {
     box.appendChild(element);
   }
 
-  document.getElementById("as-of").textContent = gusData.bulletin;
+  const asOf = document.getElementById("as-of");
+  asOf.querySelector("strong").textContent =
+    new Date(gusData.bulletin).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  asOf.hidden = false;
 }
 
 
@@ -174,14 +185,14 @@ function drawChart(topic) {
         legend: {
           position: "top",
           align: "start",
-          labels: { color: "#dce8f5", usePointStyle: true, pointStyle: "line", boxWidth: 24 }
+          labels: { color: cssValue("--ink"), usePointStyle: true, pointStyle: "line", boxWidth: 24 }
         },
         tooltip: {
-          backgroundColor: "#111e35",
-          borderColor: "rgba(100, 160, 255, 0.25)",
+          backgroundColor: cssValue("--paper"),
+          borderColor: cssValue("--ink"),
           borderWidth: 1,
-          titleColor: "#dce8f5",
-          bodyColor: "#dce8f5",
+          titleColor: cssValue("--ink"),
+          bodyColor: cssValue("--ink"),
           callbacks: {
             title: function (items) {
               return formatPeriod(items[0].label, false);
@@ -194,19 +205,23 @@ function drawChart(topic) {
       },
       scales: {
         x: {
+          // one label per year, under its January; Chart.js leaves out some when the screen is narrow
+          afterBuildTicks: function (axis) {
+            axis.ticks = axis.ticks.filter(function (tick) { return labels[tick.value].endsWith("-01"); });
+          },
           ticks: {
-            color: "#8aa3c2",
-            maxTicksLimit: 9,
+            color: cssValue("--ink-2"),
             maxRotation: 0,
-            callback: function (value) {
-              return labels[value].slice(0, 4);
+            autoSkipPadding: 14,
+            callback: function (index) {
+              return labels[index].slice(0, 4);
             }
           },
-          grid: { display: false }
+          grid: { drawOnChartArea: false, color: cssValue("--rule") }
         },
         y: {
-          ticks: { color: "#8aa3c2" },
-          grid: { color: "rgba(100, 160, 255, 0.08)" }
+          ticks: { color: cssValue("--ink-2") },
+          grid: { color: cssValue("--rule") }
         }
       }
     }
@@ -218,9 +233,8 @@ function setUpTopicButtons() {
   for (const button of buttons) {
     button.addEventListener("click", function () {
       for (const other of buttons) {
-        other.classList.remove("active");
+        other.setAttribute("aria-pressed", other === button);
       }
-      button.classList.add("active");
       drawChart(button.dataset.topic);
     });
   }
@@ -230,14 +244,22 @@ function setUpTopicButtons() {
 // ---------- load the data ----------
 
 fetch(gusDataUrl)
-  .then(function (response) { return response.json(); })
+  .then(function (response) {
+    if (!response.ok) { throw new Error("HTTP " + response.status); }
+    return response.json();
+  })
   .then(function (data) {
     gusData = data;
     showKpis();
+    return document.fonts.ready;   // the labels on the chart use the font of the page
+  })
+  .then(function () {
     drawChart("inflation");
     setUpTopicButtons();
   })
   .catch(function () {
     document.getElementById("kpis").replaceChildren(textDiv("dim", "Live data is not available right now."));
-    document.getElementById("chart-status").textContent = "The chart could not load the data right now.";
+    document.querySelector(".chart-box").hidden = true;
+    document.querySelector(".range-btns").hidden = true;
+    document.getElementById("chart-status").textContent = "The chart could not load the data right now. Please try again later.";
   });

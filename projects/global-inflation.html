@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Global Inflation Monitor – Jan Kuraś</title>
   <meta name="description" content="Engineering thesis: cloud data pipeline and Power BI report for six World Bank inflation indicators.">
@@ -20,31 +21,30 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="../index.html"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="#report">Report</a>
-        <a href="#how" class="hide-sm">How it worked</a>
-        <a href="../resume.html" class="hide-sm">Resume</a>
-        <a href="../index.html#projects">All projects</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#report">Report</a>
+      <a href="#how" class="hide-sm">How it worked</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
   </header>
 
   <main id="main">
     <section class="project-hero">
       <div class="container">
         <a class="back" href="../index.html#projects">← All projects</a>
-        <div style="margin-top: 22px;">
-          <span class="status status-done">Case study · engineering thesis</span>
+        <div class="mt-22">
+          <span class="status">Case study · engineering thesis</span>
         </div>
-        <h1 style="margin-top: 16px;">Global Inflation Monitor</h1>
+        <h1 class="mt-16">Global Inflation Monitor</h1>
         <p class="lead">
           My engineering thesis project (MacroPortal): a website that automatically collected inflation data
           published by the World Bank and presented it in an interactive Power BI report,
@@ -64,22 +64,22 @@
       <div class="container">
         <span class="eyebrow">Power BI</span>
         <h2>The report</h2>
-        <p class="dim" style="max-width: 760px;">
+        <p class="mw-760 dim">
           The start page has a tile for each indicator. Every indicator page shows KPI cards
           (latest value and year-over-year change), slicers for country and year, and a line chart
           of the indicator over time.
         </p>
-        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&pageName=8d316ad99424a1b903e7&filterPaneEnabled=false" data-title="Global Inflation Monitor">
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&amp;pageName=8d316ad99424a1b903e7&amp;filterPaneEnabled=false" data-title="Global Inflation Monitor">
           <div class="embed-consent">
             <strong>Global Inflation Monitor</strong>
             <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
               because it connects your browser to Microsoft, which may store cookies.</p>
             <button class="btn btn-primary" type="button">Load the interactive report</button>
-            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&pageName=8d316ad99424a1b903e7&filterPaneEnabled=false" target="_blank" rel="noopener">open it in a new tab</a> ·
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&amp;pageName=8d316ad99424a1b903e7&amp;filterPaneEnabled=false" target="_blank" rel="noopener">open it in a new tab</a> ·
               <a href="../privacy.html">privacy</a></p>
           </div>
         </div>
-        <div class="note" style="margin-top: 18px;">
+        <div class="mt-18 note">
           The original pipeline ran on Microsoft Azure, which was switched off after the thesis defence.
           The report above is a snapshot of the last loaded data. My
           <a href="nbp-fx-pipeline.html">NBP exchange rates project</a> shows the same idea rebuilt for free:
@@ -92,7 +92,7 @@
       <div class="container">
         <span class="eyebrow">Indicators</span>
         <h2>Six ways to measure inflation</h2>
-        <div class="grid grid-3" style="margin-top: 24px;">
+        <div class="mt-24 grid grid-3">
           <div class="card"><h3>Headline CPI</h3><p class="dim">Prices of the whole consumer basket.</p></div>
           <div class="card"><h3>Core CPI</h3><p class="dim">Consumer prices without food and energy, the underlying trend.</p></div>
           <div class="card"><h3>Food CPI</h3><p class="dim">Food prices only.</p></div>
@@ -107,30 +107,30 @@
       <div class="container">
         <span class="eyebrow">How it worked</span>
         <h2>Architecture</h2>
-        <div class="steps" style="margin-top: 24px;">
+        <div class="mt-24 steps">
           <div class="step">
-            <h4>Schedule</h4>
+            <h3>Schedule</h3>
             <p>An Azure Function (Python) started every day at 10:00 UTC.</p>
           </div>
           <div class="step">
-            <h4>Extract</h4>
+            <h3>Extract</h3>
             <p>It found the latest inflation workbook on the World Bank website and downloaded it.</p>
           </div>
           <div class="step">
-            <h4>Store</h4>
+            <h3>Store</h3>
             <p>The file was saved to Azure Blob Storage, replacing the previous version.</p>
           </div>
           <div class="step">
-            <h4>Transform</h4>
+            <h3>Transform</h3>
             <p>Power Query promoted headers, removed unused rows and unpivoted the wide year/month columns into a long table.</p>
           </div>
           <div class="step">
-            <h4>Report</h4>
+            <h3>Report</h3>
             <p>Power BI measures and visuals, embedded on the website for every visitor.</p>
           </div>
         </div>
 
-        <div class="grid grid-2" style="margin-top: 36px; gap: 28px;">
+        <div class="mt-36 grid grid-2">
           <div class="prose">
             <h3>Main challenges</h3>
             <ul>
@@ -152,11 +152,9 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
   </footer>
   <script src="../assets/js/powerbi-embed.js"></script>
 </body>

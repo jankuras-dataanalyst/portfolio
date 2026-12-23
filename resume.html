@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Resume – Jan Kuraś, Data Analyst</title>
   <meta name="description" content="Resume of Jan Kuraś: 3+ years of work with time-series data at Macrobond, Python, SQL, Power BI and Excel, and a portfolio of five data projects.">
@@ -20,21 +21,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="index.html"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="#experience">Experience</a>
-        <a href="#projects" class="hide-sm">Projects</a>
-        <a href="#skills" class="hide-sm">Skills</a>
-        <a href="index.html">Portfolio</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#experience">Experience</a>
+      <a href="#projects" class="hide-sm">Projects</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="index.html">Portfolio</a>
+    </nav>
   </header>
 
   <main id="main" class="resume">
@@ -49,13 +49,14 @@
           Engineer in cloud solutions, building end-to-end data projects with Python, SQL and Power BI.
         </p>
         <div class="btn-row no-print">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-primary" href="mailto:j.kuras.j2002@gmail.com?subject=Data%20Analyst%20role">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
           <button class="btn" type="button" id="print-resume">Save as PDF</button>
         </div>
         <p class="print-only small">
-          Portfolio: jankuras-dataanalyst.github.io/portfolio · GitHub: github.com/jankuras-dataanalyst ·
-          LinkedIn: linkedin.com/in/jan-kuraś-773456215
+          Email: j.kuras.j2002@gmail.com · Portfolio: jankuras-dataanalyst.github.io/portfolio
+          <br>GitHub: github.com/jankuras-dataanalyst · LinkedIn: linkedin.com/in/jan-kuraś-773456215
         </p>
       </div>
     </section>
@@ -129,8 +130,8 @@
             <div class="job-date">2026</div>
           </div>
           <p class="dim">
-            This website: five end-to-end projects from different industries, each with public code on GitHub.
-            Two of them update themselves automatically, so the charts on the site always show the latest data.
+            This website: five end-to-end projects from different industries. The code of four of them is public on GitHub,
+            and two update themselves automatically, so the charts on the site always show the latest data.
           </p>
           <ul class="project-list">
             <li>
@@ -179,7 +180,7 @@
               <p class="dim small">Thesis: MacroPortal, a cloud platform for macroeconomic data visualisation.</p>
             </article>
 
-            <h2 style="margin-top: 32px;">Languages</h2>
+            <h2 class="mt-32">Languages</h2>
             <p class="dim">Polish (native) · English (daily work language)</p>
           </div>
 
@@ -201,11 +202,9 @@
     </section>
   </main>
 
-  <footer class="footer no-print">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <span><a href="privacy.html">Privacy &amp; terms</a> · <a href="index.html">Back to portfolio</a></span>
-    </div>
+  <footer class="foot no-print">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="privacy.html">Privacy &amp; terms</a> · <a href="index.html">Back to portfolio</a></span>
   </footer>
   <script src="assets/js/resume.js"></script>
 </body>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
   <title>Page not found – Jan Kuraś</title>
@@ -11,20 +12,19 @@
        so all links here start with /portfolio/ instead of being relative. -->
   <link rel="icon" href="/portfolio/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/portfolio/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/portfolio/assets/css/style.css">
+  <link rel="preload" href="/portfolio/assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/portfolio/assets/css/site.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="container">
-      <a class="logo" href="/portfolio/"><span class="logo-dot"></span>Jan Kuraś</a>
-      <nav class="nav">
-        <a href="/portfolio/#projects">Projects</a>
-        <a href="/portfolio/resume.html">Resume</a>
-        <a href="/portfolio/#contact">Contact</a>
-      </nav>
-    </div>
+  <header class="top">
+    <a class="name" href="/portfolio/index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="/portfolio/#projects">Projects</a>
+      <a href="/portfolio/resume.html">Resume</a>
+      <a href="/portfolio/#contact">Contact</a>
+    </nav>
   </header>
 
   <main id="main">
@@ -42,11 +42,9 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Jan Kuraś</span>
-      <a href="/portfolio/privacy.html">Privacy &amp; terms</a>
-    </div>
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="/portfolio/privacy.html">Privacy &amp; terms</a> · <a href="/portfolio/index.html">Back to portfolio</a></span>
   </footer>
 </body>
 </html>

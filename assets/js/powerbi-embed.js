@@ -13,6 +13,7 @@ function loadReport(box) {
   iframe.src = box.dataset.src;
   iframe.allowFullscreen = true;
   box.replaceChildren(iframe);
+  iframe.focus();   // the button is gone, so the keyboard continues inside the report
 }
 
 const reportBoxes = document.querySelectorAll(".embed[data-src]");
