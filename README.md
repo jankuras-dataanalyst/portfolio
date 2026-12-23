@@ -2,7 +2,7 @@
 
 Source of my portfolio website: https://jankuras-dataanalyst.github.io/portfolio/
 
-Plain HTML, CSS and JavaScript, no build step. GitHub Pages publishes the `main` branch as it is.
+Plain HTML, CSS and JavaScript, no build step. GitHub Pages publishes the `main` branch as it is (`.nojekyll` switches its own theme off).
 
 ## Pages
 
