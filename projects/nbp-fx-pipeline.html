@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
+  <title>NBP Exchange Rates Pipeline – Jan Kuraś</title>
+  <meta name="description" content="NBP exchange rates since 2002 and gold prices: downloaded every working day with Python, prepared with pandas, shown in a Power BI dashboard.">
+  <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/nbp-fx-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
+  <meta property="og:title" content="NBP Exchange Rates Pipeline – Jan Kuraś">
+  <meta property="og:description" content="NBP exchange rates since 2002 and gold prices: downloaded every working day with Python, prepared with pandas, shown in a Power BI dashboard.">
+  <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/projects/nbp-fx-pipeline.html">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "NBP Exchange Rates Pipeline" }
+    ]
+  }
+  </script>
+</head>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#live">Live data</a>
+      <a href="#dashboard" class="hide-sm">Dashboard</a>
+      <a href="#findings" class="hide-sm">Findings</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <div class="mt-22">
+          <span class="status status-live">Live data · updated every working day</span>
+        </div>
+        <h1 class="mt-16">NBP Exchange Rates Pipeline</h1>
+        <p class="lead">
+          A short pipeline that downloads the average exchange rates (since 2002) and gold prices
+          (since 2013) published by the National Bank of Poland, cleans and checks them with pandas
+          and saves simple CSV files for this page and a Power BI dashboard. Nobody has to press a button:
+          it runs by itself every working day after NBP publishes new rates.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/jankuras-dataanalyst/nbp-fx-pipeline" target="_blank" rel="noopener">View code on GitHub</a>
+          <a class="btn" href="https://github.com/jankuras-dataanalyst/nbp-fx-pipeline/blob/main/3_analysis.ipynb" target="_blank" rel="noopener">Analysis notebook</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Industry</div><div class="v">Finance / banking</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">200k+ daily rates, 53 currencies, gold</div></div>
+          <div class="fact"><div class="k">Period</div><div class="v">2002 – today</div></div>
+          <div class="fact"><div class="k">Tools</div><div class="v">Python (pandas), GitHub Actions, Power BI</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="section-tight" id="live">
+      <div class="container">
+        <span class="eyebrow">Live from the pipeline</span>
+        <h2>Major currencies against the złoty</h2>
+        <p class="dim">
+          NBP mid rates<span id="as-of" hidden> as of <strong></strong></span>. This chart reads the file the pipeline
+          saves on GitHub, so it changes every day without anyone editing this page.
+          A higher rate means a weaker złoty.
+        </p>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <strong>Exchange rate, PLN per 1 unit</strong>
+            <div class="range-btns" role="group" aria-label="Period of the chart">
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="1">1Y</button>
+              <button class="filter-btn" type="button" aria-pressed="true" data-years="5">5Y</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="10">10Y</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-years="all">All</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="fx-chart" role="img" aria-label="Line chart of EUR, USD, CHF and GBP against PLN"></canvas></div>
+          <p class="mt-10 mb-0 dim small" id="chart-status">
+            Source: National Bank of Poland (NBP), <a href="https://api.nbp.pl/en.html" target="_blank" rel="noopener">NBP Web API</a>, table A.
+            <a href="https://github.com/jankuras-dataanalyst/nbp-fx-pipeline/tree/main/data/clean" target="_blank" rel="noopener">Download the data (CSV)</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <span class="eyebrow">Power BI</span>
+        <h2>Interactive dashboard</h2>
+        <p class="mw-760 dim">
+          Three pages: an overview of the major currencies, a currency explorer for any of the
+          quoted currencies and period, and gold in PLN vs USD. The report reads the pipeline's CSV files
+          straight from GitHub. The model is a star schema (Currency and Date dimensions, three fact tables)
+          with DAX measures for latest rate, 1D/1M/1Y change, period high/low and annualised volatility.
+        </p>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" data-title="NBP FX Dashboard">
+          <div class="embed-consent">
+            <strong>NBP FX Dashboard</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
+        </div>
+        <p class="mt-10 dim small">
+          Tip: use the full-screen button in the bottom-right corner of the report.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-tight">
+      <div class="container">
+        <span class="eyebrow">How it works</span>
+        <h2>From the NBP API to the dashboard</h2>
+        <div class="mt-24 steps">
+          <div class="step">
+            <h3>Download</h3>
+            <p>Python downloads the new days from the NBP Web API, at most 93 days at a time (the limit of the API).</p>
+          </div>
+          <div class="step">
+            <h3>Clean</h3>
+            <p>pandas removes repeated rows and keeps the whole history in one tidy table: date, currency, rate.</p>
+          </div>
+          <div class="step">
+            <h3>Check</h3>
+            <p>If a rate is missing, repeated with another value or older than a week, the script stops and publishes nothing.</p>
+          </div>
+          <div class="step">
+            <h3>Calculate</h3>
+            <p>pandas adds the daily and yearly changes, gold prices in dollars and a list of currencies.</p>
+          </div>
+          <div class="step">
+            <h3>Publish</h3>
+            <p>GitHub Actions runs it every working day and saves the new files. Power BI and this page read them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section class="section" id="findings">
+      <div class="container">
+        <span class="eyebrow">Analysis</span>
+        <h2>25 years of the Polish złoty: what the data shows</h2>
+        <p class="mw-760 dim">
+          With the full history in one place I analysed it in a Jupyter notebook (pandas, matplotlib and seaborn).
+          Numbers below use data up to 28 December 2026.
+        </p>
+
+        <div class="mt-28 grid grid-2">
+          <div class="prose">
+            <ul>
+              <li><strong>The Swiss franc doubled</strong> against the złoty since 2002 (+100%). The euro rose about 25%, and the pound is cheaper than in 2002.</li>
+              <li><strong>The 2008–09 crisis was by far the worst episode:</strong> in less than eight months the dollar became 84% and the franc 59% more expensive. COVID moved every major currency by less than 10%.</li>
+              <li><strong>The biggest one-day move in 25 years:</strong> CHF +16.5% on 15 January 2015, when the Swiss central bank removed the EUR/CHF floor.</li>
+              <li><strong>Major currencies move together</strong> against PLN (correlation 0.61–0.82), so keeping savings in EUR, USD and CHF spreads currency risk only partly.</li>
+              <li><strong>Gold rose 2.1× in USD but 2.9× in PLN</strong> since 2013. The difference is the dollar becoming about 35% more expensive in złoty.</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="../assets/img/nbp/crises.webp" width="1502" height="679" alt="Bar chart: how much EUR, USD, CHF and GBP rose against PLN during the 2008 financial crisis, the euro-area debt crisis, COVID-19 and the war in Ukraine" loading="lazy">
+            <figcaption>The highest rise of each currency in four crises, compared with the last rate before the crisis.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-36 grid grid-2">
+          <figure class="figure">
+            <img src="../assets/img/nbp/swiss_franc.webp" width="1522" height="612" alt="Line chart of the price of one Swiss franc in PLN since 2002, with the lowest rate in July 2008 and the jump in January 2015 marked" loading="lazy">
+            <figcaption>The franc: from 1.96 PLN in July 2008 to 4.79 PLN in December 2026, with a jump of 16.5% in one day in January 2015.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/nbp/gold.webp" width="1515" height="612" alt="Line chart of the gold price indexed to 100 in PLN and in USD since 2013" loading="lazy">
+            <figcaption>Gold in PLN vs USD (2013 = 100). The gap between the lines is the effect of a weaker złoty.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="mt-36 figure">
+          <img src="../assets/img/nbp/yearly_change.webp" width="1542" height="709" alt="Heatmap of yearly percentage change of major currencies against PLN" loading="lazy">
+          <figcaption>Yearly change of each currency against PLN in %. Red years were bad for the złoty.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DATA QUALITY -->
+    <section class="section-tight">
+      <div class="container">
+        <span class="eyebrow">Data quality</span>
+        <h2>Problems found in the source data</h2>
+        <div class="mt-24 grid grid-2">
+          <div class="card">
+            <h3>Two API formats</h3>
+            <p class="dim">Tables up to April 2004 have other columns: a country and a symbol instead of the currency name. I keep only the date, the code and the rate, because these three exist in the whole history.</p>
+          </div>
+          <div class="card">
+            <h3>The euro listed several times</h3>
+            <p class="dim">In January and February 2002 NBP listed EUR once for every country that already used it. Identical rows are removed; two different rates on one day would stop the script.</p>
+          </div>
+          <div class="card">
+            <h3>The currency list changes</h3>
+            <p class="dim">From 14 currencies in 2002 to 37 in 2011–2013: currencies disappear when a country adopts the euro, and RUB stops in March 2022. The table of current rates shows only the ones NBP still quotes.</p>
+          </div>
+          <div class="card">
+            <h3>Real extremes vs errors</h3>
+            <p class="dim">The franc rose by 16.5% in one day in 2015. It looks like a mistake in the data, but it is real: that day the Swiss central bank stopped keeping the franc cheap against the euro.</p>
+          </div>
+        </div>
+
+        <div class="mt-28 note">
+          <strong>Skills shown:</strong> downloading data from an API, cleaning and checking it with pandas,
+          automation with GitHub Actions, data modelling and DAX in Power BI, analysis and charts in a notebook.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
+  </footer>
+
+  <script src="../assets/vendor/chart-4.4.4.umd.js"></script>
+  <script src="../assets/js/nbp-live.js"></script>
+  <script src="../assets/js/powerbi-embed.js"></script>
+</body>
+</html>

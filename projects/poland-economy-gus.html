@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
+  <title>Polish Economy in Numbers (GUS) – Jan Kuraś</title>
+  <meta name="description" content="49 time series from the Statistics Poland Statistical Bulletin, cleaned from Excel with pandas, checked and shown in Power BI. Updated automatically every month.">
+  <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/poland-economy-gus.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
+  <meta property="og:title" content="Polish Economy in Numbers (GUS) – Jan Kuraś">
+  <meta property="og:description" content="49 time series from the Statistics Poland Statistical Bulletin, cleaned from Excel with pandas, checked and shown in Power BI. Updated automatically every month.">
+  <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/projects/poland-economy-gus.html">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Polish Economy in Numbers (GUS)" }
+    ]
+  }
+  </script>
+</head>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#live">Live data</a>
+      <a href="#dashboard" class="hide-sm">Dashboard</a>
+      <a href="#findings" class="hide-sm">Findings</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <div class="mt-22">
+          <span class="status status-live">Live data · updated after every new bulletin</span>
+        </div>
+        <h1 class="mt-16">Polish Economy in Numbers (GUS)</h1>
+        <p class="lead">
+          Every month Statistics Poland (GUS) publishes the Statistical Bulletin: dozens of Excel tables
+          made for reading, not for analysis. This project turns three of them into one clean dataset of
+          49 time series since 2010 (prices, wages, jobs, industry, retail, trade, GDP and consumer mood),
+          checks it, shows it in a Power BI report and keeps everything up to date by itself.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/jankuras-dataanalyst/poland-economy-gus" target="_blank" rel="noopener">View code on GitHub</a>
+          <a class="btn" href="https://github.com/jankuras-dataanalyst/poland-economy-gus/blob/main/3_analysis.ipynb" target="_blank" rel="noopener">Analysis notebook</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Industry</div><div class="v">Public sector / economics</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">49 series, 9,000+ values from 3 Excel tables</div></div>
+          <div class="fact"><div class="k">Period</div><div class="v">2010 – today, monthly and quarterly</div></div>
+          <div class="fact"><div class="k">Tools</div><div class="v">Excel, Python (pandas, matplotlib, seaborn), GitHub Actions, Power BI</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE -->
+    <section class="section-tight" id="live">
+      <div class="container">
+        <span class="eyebrow">Live from the pipeline</span>
+        <h2>The Polish economy today</h2>
+        <p class="dim">
+          Latest values from the GUS bulletin<span id="as-of" hidden> of <strong></strong></span>. This page reads the file that the
+          pipeline publishes on GitHub, so it changes after every new bulletin without anyone editing it.
+        </p>
+
+        <div class="kpis kpis-6" id="kpis"></div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <strong>Since 2010</strong>
+            <div class="range-btns" role="group" aria-label="Topic of the chart">
+              <button class="filter-btn" type="button" aria-pressed="true" data-topic="inflation">Inflation &amp; rates</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-topic="unemployment">Unemployment</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-topic="wages">Real wages</button>
+              <button class="filter-btn" type="button" aria-pressed="false" data-topic="retail">Retail &amp; industry</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="gus-chart" role="img" aria-label="Line chart of selected Polish economic indicators since 2010"></canvas></div>
+          <p class="mt-10 mb-0 dim small" id="chart-status">
+            Source: Statistics Poland (GUS), <a href="https://stat.gov.pl/obszary-tematyczne/inne-opracowania/informacje-o-sytuacji-spoleczno-gospodarczej/" target="_blank" rel="noopener">Statistical Bulletin</a>
+            (in Polish), tables 1, 54 and 61, processed by me: growth is shown as a % change compared with
+            the same month a year earlier.
+            <a href="https://github.com/jankuras-dataanalyst/poland-economy-gus/blob/main/data/raw/bulletin.csv" target="_blank" rel="noopener">Bulletin number and download date</a> ·
+            <a href="https://github.com/jankuras-dataanalyst/poland-economy-gus/tree/main/data/clean" target="_blank" rel="noopener">Download the data (CSV)</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <span class="eyebrow">Power BI</span>
+        <h2>Interactive dashboard</h2>
+        <p class="mw-760 dim">
+          Four pages: an overview with the key numbers, wages vs prices (the average wage in 2010 prices),
+          an explorer where any of the 49 series can be chosen, and retail sales with consumer confidence.
+          The report reads the CSV files straight from GitHub, so a refresh always shows the newest bulletin.
+        </p>
+        <div class="mt-24 embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjZjYmJjMDAtOWFlZC00MTA3LTk2NTQtY2JjZDkwYTdkNDk2IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" data-title="Polish Economy Dashboard">
+          <div class="embed-consent">
+            <strong>Polish Economy Dashboard</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZjZjYmJjMDAtOWFlZC00MTA3LTk2NTQtY2JjZDkwYTdkNDk2IiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
+        </div>
+        <p class="mt-10 dim small">
+          Tip: switch pages at the bottom of the report and use the full-screen button in the bottom-right corner.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-tight">
+      <div class="container">
+        <span class="eyebrow">How it works</span>
+        <h2>From a GUS Excel file to clean data</h2>
+        <div class="mt-24 steps">
+          <div class="step">
+            <h3>Find</h3>
+            <p>Python reads the GUS website and finds the newest bulletin and the links to the three Excel tables.</p>
+          </div>
+          <div class="step">
+            <h3>Reshape</h3>
+            <p>pandas turns wide sheets with merged headers, footnotes and dots for missing values into one long table.</p>
+          </div>
+          <div class="step">
+            <h3>Check</h3>
+            <p>Every column is checked against the expected Polish header. If GUS moves a column, the run stops.</p>
+          </div>
+          <div class="step">
+            <h3>Calculate</h3>
+            <p>pandas calculates the level of prices since 2010, the wage in 2010 prices and the ranking of shops.</p>
+          </div>
+          <div class="step">
+            <h3>Publish</h3>
+            <p>GitHub Actions checks for a new bulletin every Monday and saves the new files. Power BI and this page read them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section class="section" id="findings">
+      <div class="container">
+        <span class="eyebrow">Analysis</span>
+        <h2>16 years of the Polish economy</h2>
+        <p class="mw-760 dim">
+          Analysed in a Jupyter notebook (pandas, matplotlib, seaborn) with data from the November 2026 bulletin.
+        </p>
+
+        <div class="mt-28 grid grid-2">
+          <div class="prose">
+            <ul>
+              <li><strong>Inflation peaked at 18.4% in February 2023</strong>, only six years after 28 months of falling prices (2014–2016).</li>
+              <li><strong>The NBP raised its rate from 0.1% to 6.75% in one year</strong> (October 2021 – September 2022).</li>
+              <li><strong>The average wage in 2025 was 2.6 times as high as in 2010</strong>, but only 52% higher after inflation.</li>
+              <li><strong>Real wages fell for 10 months in a row</strong> (August 2022 – May 2023). The purchasing power of 2021 came back only in 2024.</li>
+              <li><strong>Unemployment fell from 14.4% (2013) to 4.9%</strong> in June 2024, the lowest value since 2010.</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="../assets/img/gus/inflation.webp" width="1521" height="679" alt="Line chart of CPI inflation and the NBP reference rate since 2010" loading="lazy">
+            <figcaption>Inflation and the NBP reference rate: the central bank reacted late and then very fast.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-36 grid grid-2">
+          <figure class="figure">
+            <img src="../assets/img/gus/wages.webp" width="1528" height="679" alt="Line chart of the yearly average wage in PLN and in 2010 prices" loading="lazy">
+            <figcaption>The average wage in PLN and in 2010 prices. The level of prices is calculated from monthly CPI.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/gus/retail.webp" width="1595" height="711" alt="Bar chart of real retail sales growth by type of shop over the last 12 months" loading="lazy">
+            <figcaption>Real retail sales growth by type of shop, average of the last 12 months.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA QUALITY -->
+    <section class="section-tight">
+      <div class="container">
+        <span class="eyebrow">Data quality</span>
+        <h2>What makes this data hard</h2>
+        <div class="mt-24 grid grid-2">
+          <div class="card">
+            <h3>Choosing stable tables</h3>
+            <p class="dim">The bulletin has 63 tables. I compared bulletins from 2025 and 2026 and used only the tables whose columns did not change. Two tables were rejected because GUS rewrote their headers or groups in 2026.</p>
+          </div>
+          <div class="card">
+            <h3>GUS revises old numbers</h3>
+            <p class="dim">Between the October and November 2026 bulletins, 35 of 9,340 values changed, mostly foreign trade. Every update saves such corrections in a separate file.</p>
+          </div>
+          <div class="card">
+            <h3>Sheet names change</h3>
+            <p class="dim">"Miesięczne" became "Miesieczne" and then "Miesieczne_Monthly". The script takes a sheet by its position and then checks the titles of the columns, so old and new files both work.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-check with GUS</h3>
+            <p class="dim">The growth of the wage in 2010 prices, which I calculate, differs from the real growth published by GUS by 0.2 percentage points on average and by 0.8 at most.</p>
+          </div>
+        </div>
+
+        <div class="mt-28 note">
+          <strong>Skills shown:</strong> cleaning messy Excel files with pandas, reshaping wide tables into long ones,
+          checking data, automation with GitHub Actions, data modelling and DAX in Power BI, time-series analysis.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
+  </footer>
+
+  <script src="../assets/vendor/chart-4.4.4.umd.js"></script>
+  <script src="../assets/js/gus-live.js"></script>
+  <script src="../assets/js/powerbi-embed.js"></script>
+</body>
+</html>

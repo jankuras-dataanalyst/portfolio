@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
+  <title>Jan Kuraś – Data Analyst</title>
+  <meta name="description" content="Data Analyst portfolio of Jan Kuraś: Power BI, SQL, Python and Excel projects built on real data, two of them updating automatically.">
+  <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
+  <meta property="og:title" content="Jan Kuraś – Data Analyst">
+  <meta property="og:description" content="Data Analyst portfolio of Jan Kuraś: Power BI, SQL, Python and Excel projects built on real data, two of them updating automatically.">
+  <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://jankuras-dataanalyst.github.io/#website",
+        "url": "https://jankuras-dataanalyst.github.io/",
+        "name": "Jan Kuraś – Data Analyst",
+        "alternateName": ["Jan Kuraś", "Jan Kuras"],
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://jankuras-dataanalyst.github.io/portfolio/",
+        "url": "https://jankuras-dataanalyst.github.io/portfolio/",
+        "name": "Jan Kuraś – Data Analyst",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://jankuras-dataanalyst.github.io/#website" },
+        "dateCreated": "2026-12-21T00:16:44+01:00",
+        "dateModified": "2026-12-28T20:45:00+01:00",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Jan Kuraś",
+          "alternateName": "Jan Kuras",
+          "description": "Data Analyst from Szczecin, Poland. I turn raw public data into clear answers with Power BI, SQL, Python and Excel.",
+          "url": "https://jankuras-dataanalyst.github.io/portfolio/",
+          "image": "https://jankuras-dataanalyst.github.io/portfolio/assets/img/jan-kuras.webp",
+          "jobTitle": "Data Feature Associate",
+          "worksFor": { "@type": "Organization", "name": "Macrobond" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Szczecin", "addressCountry": "PL" },
+          "knowsAbout": ["Data analysis", "Power BI", "DAX", "SQL", "Python", "pandas", "Microsoft Excel"],
+          "sameAs": [
+            "https://github.com/jankuras-dataanalyst",
+            "https://www.linkedin.com/in/jan-kura%C5%9B-773456215/"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="name" href="#main">Jan Kuraś</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="resume.html">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="intro">
+        <div class="byline">
+          <img src="assets/img/jan-kuras.webp" width="120" height="154" alt="Portrait of Jan Kuraś">
+          <p>
+            <span class="who">Jan Kuraś</span>
+            <span class="role">Data Analyst</span>
+            <span class="now">Currently Data Feature Associate at Macrobond</span>
+          </p>
+        </div>
+        <h1>I turn raw public data into clear answers.</h1>
+        <p class="lead">
+          I build data pipelines and reports with Power BI, SQL, Python and Excel.
+          Every project here uses real data, and two of them update themselves automatically,
+          so their charts always show the latest numbers.
+        </p>
+        <div class="actions">
+          <a class="button" href="#projects">See projects</a>
+          <span class="links">
+            <a href="#contact">Contact me</a>
+            <a href="resume.html">Resume</a>
+            <a href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
+          </span>
+        </div>
+      </div>
+
+      <figure class="plate">
+        <div class="plot" id="fx-plot">
+          <svg id="fx-chart" role="img" aria-label="Line chart: euro, US dollar and Swiss franc in Polish złoty, monthly average NBP rate since 2002"></svg>
+          <div class="tip" id="fx-tip" hidden></div>
+        </div>
+        <figcaption>
+          <b>Figure 1.</b> What one euro, dollar and Swiss franc cost in złoty, monthly average of the NBP mid rate.
+          Data collected by my own <a href="projects/nbp-fx-pipeline.html">NBP pipeline</a><span id="fx-asof"></span>.
+          <noscript>The charts on this page are drawn with JavaScript, which is switched off in this browser.</noscript>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="projects">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Different industries, different tools, real data.</p>
+      </div>
+
+      <article class="project">
+        <div class="meta"><span class="industry">Finance</span><span class="live">Live data</span></div>
+        <div>
+          <h3><a href="projects/nbp-fx-pipeline.html">NBP Exchange Rates Pipeline</a></h3>
+          <p class="desc">
+            Downloads the official NBP exchange rates (since 2002) and gold prices (since 2013),
+            cleans and checks them with pandas and saves fresh files every working day
+            for this website and a Power BI report.
+          </p>
+          <p class="tools">Python, pandas, GitHub Actions, Power BI</p>
+          <a class="more" href="projects/nbp-fx-pipeline.html" aria-label="View project: NBP Exchange Rates Pipeline">View project →</a>
+        </div>
+        <figure>
+          <svg class="mini live" data-chart="nbp" role="img" aria-label="EUR/PLN since 2002, monthly average"></svg>
+          <div class="ends"><span></span><span></span></div>
+          <figcaption>Figure 2. EUR/PLN since 2002, monthly average</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span class="industry">Public sector</span><span class="live">Live data</span></div>
+        <div>
+          <h3><a href="projects/poland-economy-gus.html">Polish Economy in Numbers (GUS)</a></h3>
+          <p class="desc">
+            49 time series from the GUS Statistical Bulletin (prices, wages, jobs, industry, GDP) reshaped from
+            messy Excel files with pandas, checked and updated automatically every month.
+          </p>
+          <p class="tools">Excel, Python, pandas, GitHub Actions, Power BI</p>
+          <a class="more" href="projects/poland-economy-gus.html" aria-label="View project: Polish Economy in Numbers (GUS)">View project →</a>
+        </div>
+        <figure>
+          <svg class="mini live" data-chart="gus" role="img" aria-label="CPI inflation in Poland since 2010, % y/y"></svg>
+          <div class="ends"><span></span><span></span></div>
+          <figcaption>Figure 3. CPI inflation in Poland since 2010, % y/y</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span class="industry">Retail</span><span>Case study</span></div>
+        <div>
+          <h3><a href="projects/ecommerce-olist.html">E-commerce Sales Analysis (Olist)</a></h3>
+          <p class="desc">
+            98k orders from a Brazilian marketplace: sales trends, top categories and sellers, how late delivery
+            hurts reviews and whether customers come back. SQL model + Power BI.
+          </p>
+          <p class="tools">SQL, DuckDB, Power BI, DAX</p>
+          <a class="more" href="projects/ecommerce-olist.html" aria-label="View project: E-commerce Sales Analysis (Olist)">View project →</a>
+        </div>
+        <figure>
+          <svg class="mini" data-chart="olist" role="img" aria-label="Revenue per month, Jan 2017 – Aug 2018"></svg>
+          <div class="ends"><span></span><span></span></div>
+          <figcaption>Figure 4. Revenue per month, Jan 2017 – Aug 2018</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span class="industry">Real estate</span><span>Case study</span></div>
+        <div>
+          <h3><a href="projects/apartment-prices.html">Apartment Prices in Poland</a></h3>
+          <p class="desc">
+            93k flats for sale and 38k for rent in the 15 largest Polish cities: price per m², price growth,
+            what makes a flat expensive and which cities give the best rental yield.
+          </p>
+          <p class="tools">Python, pandas, matplotlib, Jupyter</p>
+          <a class="more" href="projects/apartment-prices.html" aria-label="View project: Apartment Prices in Poland">View project →</a>
+        </div>
+        <figure>
+          <svg class="mini" data-chart="apartments" role="img" aria-label="Median offer price per m², 15 cities"></svg>
+          <div class="ends"><span></span><span></span></div>
+          <figcaption>Figure 5. Median offer price per m², 15 cities, June 2024</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="meta"><span class="industry">Economics</span><span>Case study</span></div>
+        <div>
+          <h3><a href="projects/global-inflation.html">Global Inflation Monitor</a></h3>
+          <p class="desc">
+            Engineering thesis: a cloud pipeline collecting six World Bank inflation indicators for countries
+            worldwide, with an interactive Power BI report (YoY measures, slicers, KPIs).
+          </p>
+          <p class="tools">Power BI, DAX, Power Query, Python, Azure</p>
+          <a class="more" href="projects/global-inflation.html" aria-label="View project: Global Inflation Monitor">View project →</a>
+        </div>
+        <figure>
+          <svg class="mini" data-chart="inflation" role="img" aria-label="World inflation, % a year, 1981–2025 (World Bank)"></svg>
+          <div class="ends"><span></span><span></span></div>
+          <figcaption>Figure 6. World inflation, % a year, 1981–2025 (World Bank)</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="band" id="skills">
+      <div class="head">
+        <h2>Skills</h2>
+      </div>
+      <div class="skills">
+        <div>
+          <h3>Power BI</h3>
+          <ul>
+            <li>Data modelling (star schema)</li>
+            <li>DAX measures, time intelligence</li>
+            <li>Power Query (M)</li>
+            <li>Publishing &amp; embedding reports</li>
+          </ul>
+        </div>
+        <div>
+          <h3>SQL</h3>
+          <ul>
+            <li>Joins, CTEs, aggregations</li>
+            <li>Window functions</li>
+            <li>Analytical data models</li>
+            <li>DuckDB, SQL Server</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Python</h3>
+          <ul>
+            <li>pandas: cleaning &amp; reshaping</li>
+            <li>matplotlib charts</li>
+            <li>Jupyter notebooks</li>
+            <li>API data collection, automation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Excel</h3>
+          <ul>
+            <li>Pivot tables &amp; charts</li>
+            <li>Lookup &amp; logical formulas</li>
+            <li>Cleaning messy spreadsheets</li>
+            <li>Reporting for non-technical users</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band about" id="about">
+      <div>
+        <h2>Hi, I'm Jan.</h2>
+        <p>
+          For more than three years I have worked with economic time-series data at Macrobond:
+          first building and maintaining data-collection bots and the database behind them,
+          now as a Data Feature Associate fixing data-quality problems at scale with Python, SQL and APIs.
+          Before that I worked in accounting, where I learned Excel, Power Query and how much
+          people depend on numbers being right.
+        </p>
+        <p>
+          I am an engineer in cloud solutions. My thesis, MacroPortal, collected global inflation data
+          automatically and presented it in Power BI. This website is my next step: five projects
+          from different industries that take messy public data, make it reliable and turn it into
+          something a person can understand in a minute.
+        </p>
+        <p><a href="resume.html">Read my full resume →</a></p>
+      </div>
+      <div class="rules">
+        <h3>How I work</h3>
+        <ol>
+          <li>Start from a business question, not from the chart.</li>
+          <li>Check the data before trusting it: gaps, duplicates, outliers.</li>
+          <li>Automate what repeats, so reports stay up to date.</li>
+          <li>Keep the result simple enough to read without me in the room.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact">
+      <h2>Let's talk.</h2>
+      <p>I am open to Data Analyst roles. Write to me by email and I will reply as soon as I can.</p>
+      <p class="mail"><a href="mailto:j.kuras.j2002@gmail.com">j.kuras.j2002@gmail.com</a></p>
+      <div class="actions">
+        <a class="button" href="mailto:j.kuras.j2002@gmail.com?subject=Data%20Analyst%20role">Send me an email</a>
+        <a href="https://www.linkedin.com/in/jan-kura%C5%9B-773456215/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/jankuras-dataanalyst" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <a href="privacy.html">Privacy &amp; terms</a>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/live-data.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

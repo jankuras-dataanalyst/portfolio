@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
+  <title>Apartment Prices in Poland – Jan Kuraś</title>
+  <meta name="description" content="Analysis of 93,000 flats for sale and 38,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
+  <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/apartment-prices.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
+  <meta property="og:title" content="Apartment Prices in Poland – Jan Kuraś">
+  <meta property="og:description" content="Analysis of 93,000 flats for sale and 38,000 for rent in the 15 largest Polish cities with Python, pandas and matplotlib.">
+  <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/projects/apartment-prices.html">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Apartment Prices in Poland" }
+    ]
+  }
+  </script>
+</head>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#findings">Findings</a>
+      <a href="#method" class="hide-sm">Method</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <div class="mt-22">
+          <span class="status">Case study</span>
+        </div>
+        <h1 class="mt-16">Apartment Prices in Poland</h1>
+        <p class="lead">
+          Eleven months of apartment offers from the 15 largest Polish cities, saved every month by the
+          author of the dataset. I joined the monthly files, cleaned them with pandas and answered
+          five questions a buyer or an investor would ask: where is it cheapest, how fast do prices grow,
+          what makes a flat expensive, is renting out worth it, and do sellers lower their prices?
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/jankuras-dataanalyst/poland-apartment-prices" target="_blank" rel="noopener">View code on GitHub</a>
+          <a class="btn" href="https://github.com/jankuras-dataanalyst/poland-apartment-prices/blob/main/3_analysis.ipynb" target="_blank" rel="noopener">Analysis notebook</a>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Industry</div><div class="v">Real estate</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">92,967 flats for sale, 37,941 for rent</div></div>
+          <div class="fact"><div class="k">Period</div><div class="v">August 2023 – June 2024, 15 cities</div></div>
+          <div class="fact"><div class="k">Tools</div><div class="v">Python, pandas, matplotlib, seaborn, Jupyter</div></div>
+        </div>
+        <p class="mt-28 mb-0 dim small">
+          Source: <a href="https://www.kaggle.com/datasets/krzysztofjamroz/apartment-prices-in-poland" target="_blank" rel="noopener">Apartment Prices in Poland</a>
+          by Krzysztof Jamroz (Kaggle), <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>, joined and cleaned by me.
+        </p>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+    <section class="section-tight" id="findings">
+      <div class="container">
+        <span class="eyebrow">Findings</span>
+        <h2>What the offers show</h2>
+
+        <div class="mt-28 grid grid-2">
+          <div class="prose">
+            <ul>
+              <li><strong>Warsaw is 2.7 times as expensive as Radom:</strong> a median of about 17,900 zł per m² vs 6,700 zł in June 2024.</li>
+              <li><strong>Prices rose in every city in just ten months,</strong> from +9% in Radom to +26% in Kraków (+22% in Warsaw). In the six biggest cities most of this growth came before the end of 2023, when the government was subsidising 2% mortgages.</li>
+              <li><strong>Cheaper cities pay back faster:</strong> gross rental yield is 7.0% in Szczecin, Radom and Bydgoszcz, but only 4.8% in Kraków (almost 21 years of rent to pay back the price).</li>
+              <li><strong>Sellers do lower prices:</strong> of the flats that were for sale for at least two months, 23% got cheaper (by a median of 3.9%) and only 5.5% became more expensive.</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="../assets/img/apartments/price_growth.webp" width="1515" height="679" alt="Line chart of the median asking price per square metre in six big cities, indexed to August 2023" loading="lazy">
+            <figcaption>Median asking price per m² in the six biggest cities, August 2023 = 100.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-36 grid grid-2">
+          <figure class="figure">
+            <img src="../assets/img/apartments/price_by_city.webp" width="1353" height="827" alt="Bar chart of the median asking price per square metre in 15 Polish cities" loading="lazy">
+            <figcaption>Median asking price per m² in each city, June 2024.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="../assets/img/apartments/rental_yield.webp" width="1353" height="827" alt="Bar chart of gross rental yield by city" loading="lazy">
+            <figcaption>Gross rental yield: one year of rent as % of the purchase price, June 2024.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-36 grid grid-2">
+          <figure class="figure">
+            <img src="../assets/img/apartments/what_drives_price.webp" width="1546" height="769" alt="Bar chart of how much more or less per square metre different types of apartments cost compared with the city median" loading="lazy">
+            <figcaption>What makes a flat more expensive, compared with the median of its own city.</figcaption>
+          </figure>
+          <div class="prose">
+            <h3>What drives the price per m²</h3>
+            <ul>
+              <li><strong>Location:</strong> within 2 km of the centre +10%, more than 10 km away −13%.</li>
+              <li><strong>Age:</strong> buildings from 2010 or later +13%, blocks from 1971–1989 −9%.</li>
+              <li><strong>Size:</strong> a 1-room flat costs 15% more per m² than the city median, a 4-room flat 5% less.</li>
+              <li><strong>Building type:</strong> modern apartment buildings +19%, concrete-slab blocks −7%.</li>
+              <li>A balcony makes no difference to the price per m².</li>
+            </ul>
+            <p class="dim small">Every offer is compared with the median of its own city. Compared with all cities together, flats far from the centre would look 8% more expensive, because 92% of them are in Warsaw.</p>
+          </div>
+        </div>
+
+        <figure class="mt-36 mw-720 figure">
+          <img src="../assets/img/apartments/warsaw_map.webp" width="1082" height="967" alt="Scatter map of Warsaw apartment offers coloured by price per square metre" loading="lazy">
+          <figcaption>Warsaw: every offer drawn at its coordinates and coloured by price per m². The centre is clearly the most expensive.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="section" id="method">
+      <div class="container">
+        <span class="eyebrow">Method</span>
+        <h2>From 19 monthly files to two clean tables</h2>
+        <div class="mt-24 steps">
+          <div class="step">
+            <h3>Download</h3>
+            <p>Python downloads the dataset from Kaggle: one CSV file per month for sale offers and one for rent offers.</p>
+          </div>
+          <div class="step">
+            <h3>Join</h3>
+            <p>All months are joined into one sale table and one rent table, with the month taken from the file name.</p>
+          </div>
+          <div class="step">
+            <h3>Clean</h3>
+            <p>City names get Polish letters, the price per m² is added, and the script checks that no flat is repeated within a month.</p>
+          </div>
+          <div class="step">
+            <h3>Compare fairly</h3>
+            <p>49% of the flats appear in more than one month. Cities are compared in the newest month only, so every flat counts once.</p>
+          </div>
+          <div class="step">
+            <h3>Analyse</h3>
+            <p>A Jupyter notebook answers each question step by step, using medians, not averages, because of luxury outliers.</p>
+          </div>
+        </div>
+
+        <div class="mt-28 note">
+          <strong>Skills shown:</strong> combining many files with pandas, data cleaning, handling repeated observations,
+          grouping and comparing within groups, indexing to a base period, simple investment metrics,
+          clear charts with matplotlib. Note: these are asking prices, not the final prices at which the flats were sold.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com/jankuras-dataanalyst/; frame-src https://app.powerbi.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="max-image-preview:large">
+  <title>Global Inflation Monitor – Jan Kuraś</title>
+  <meta name="description" content="Engineering thesis: cloud data pipeline and Power BI report for six World Bank inflation indicators.">
+  <link rel="canonical" href="https://jankuras-dataanalyst.github.io/portfolio/projects/global-inflation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jan Kuraś – Data Analyst">
+  <meta property="og:title" content="Global Inflation Monitor – Jan Kuraś">
+  <meta property="og:description" content="Engineering thesis: cloud data pipeline and Power BI report for six World Bank inflation indicators.">
+  <meta property="og:url" content="https://jankuras-dataanalyst.github.io/portfolio/projects/global-inflation.html">
+  <meta property="og:image" content="https://jankuras-dataanalyst.github.io/portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jan Kuraś – Data Analyst. Power BI, SQL, Python, Excel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/literata-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/frame-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Jan Kuraś – Data Analyst", "item": "https://jankuras-dataanalyst.github.io/portfolio/" },
+      { "@type": "ListItem", "position": 2, "name": "Global Inflation Monitor" }
+    ]
+  }
+  </script>
+</head>
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="name" href="../index.html">Jan Kuraś</a>
+    <nav aria-label="Page">
+      <a href="#report">Report</a>
+      <a href="#how" class="hide-sm">How it worked</a>
+      <a href="../resume.html" class="hide-sm">Resume</a>
+      <a href="../index.html#projects">All projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <a class="back" href="../index.html#projects">← All projects</a>
+        <div class="mt-22">
+          <span class="status">Case study · engineering thesis</span>
+        </div>
+        <h1 class="mt-16">Global Inflation Monitor</h1>
+        <p class="lead">
+          My engineering thesis project (MacroPortal): a website that automatically collected inflation data
+          published by the World Bank and presented it in an interactive Power BI report,
+          so anyone could compare inflation between countries without downloading and cleaning spreadsheets.
+        </p>
+
+        <div class="facts">
+          <div class="fact"><div class="k">Industry</div><div class="v">Economics</div></div>
+          <div class="fact"><div class="k">Data</div><div class="v">World Bank inflation database, 6 indicators</div></div>
+          <div class="fact"><div class="k">Context</div><div class="v">Engineering thesis, Szczecin 2026</div></div>
+          <div class="fact"><div class="k">Tools</div><div class="v">Power BI, DAX, Power Query, Python, Azure</div></div>
+        </div>
+        <p class="mt-28 mb-0 dim small">
+          Source: World Bank, <a href="https://www.worldbank.org/en/research/brief/inflation-database" target="_blank" rel="noopener">A Global Database of Inflation</a>
+          (Ha, Kose and Ohnsorge), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, reshaped by me.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-tight" id="report">
+      <div class="container">
+        <span class="eyebrow">Power BI</span>
+        <h2>The report</h2>
+        <p class="mw-760 dim">
+          The start page has a tile for each indicator. Every indicator page shows KPI cards
+          (latest value and year-over-year change), slicers for country and year, and a line chart
+          of the indicator over time.
+        </p>
+        <div class="embed" data-src="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&amp;pageName=8d316ad99424a1b903e7&amp;filterPaneEnabled=false" data-title="Global Inflation Monitor">
+          <div class="embed-consent">
+            <strong>Global Inflation Monitor</strong>
+            <p>The interactive report is hosted by Microsoft Power BI. It loads only when you click,
+              because it connects your browser to Microsoft, which may store cookies.</p>
+            <button class="btn btn-primary" type="button">Load the interactive report</button>
+            <p class="small">or <a href="https://app.powerbi.com/view?r=eyJrIjoiZjM0N2RlNzQtNGIzZS00ZDZmLTgwODAtYjM1YzNjNmQ3OWZkIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9&amp;pageName=8d316ad99424a1b903e7&amp;filterPaneEnabled=false" target="_blank" rel="noopener">open it in a new tab</a> ·
+              <a href="../privacy.html">privacy</a></p>
+          </div>
+        </div>
+        <div class="mt-18 note">
+          The original pipeline ran on Microsoft Azure and was switched off after the thesis defence.
+          The report above is a snapshot of the last loaded data. My
+          <a href="nbp-fx-pipeline.html">NBP exchange rates project</a> shows the same idea rebuilt for free:
+          automated with GitHub Actions instead of Azure, and with data that is still updated every day.
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <span class="eyebrow">Indicators</span>
+        <h2>Six ways to measure inflation</h2>
+        <div class="mt-24 grid grid-3">
+          <div class="card"><h3>Headline CPI</h3><p class="dim">Prices of the whole consumer basket.</p></div>
+          <div class="card"><h3>Core CPI</h3><p class="dim">Consumer prices without food and energy, the underlying trend.</p></div>
+          <div class="card"><h3>Food CPI</h3><p class="dim">Food prices only.</p></div>
+          <div class="card"><h3>Energy CPI</h3><p class="dim">Energy prices only, the most volatile part.</p></div>
+          <div class="card"><h3>Producer Price Index</h3><p class="dim">Prices received by producers, often an early signal for consumer prices.</p></div>
+          <div class="card"><h3>GDP deflator</h3><p class="dim">Prices of everything produced in the economy (quarterly).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <span class="eyebrow">How it worked</span>
+        <h2>Architecture</h2>
+        <div class="mt-24 steps">
+          <div class="step">
+            <h3>Schedule</h3>
+            <p>An Azure Function (Python) started every day at 10:00 UTC.</p>
+          </div>
+          <div class="step">
+            <h3>Extract</h3>
+            <p>It found the latest inflation workbook on the World Bank website and downloaded it.</p>
+          </div>
+          <div class="step">
+            <h3>Store</h3>
+            <p>The file was saved to Azure Blob Storage, replacing the previous version.</p>
+          </div>
+          <div class="step">
+            <h3>Transform</h3>
+            <p>Power Query promoted headers, removed unused rows and unpivoted the wide year/month columns into a long table.</p>
+          </div>
+          <div class="step">
+            <h3>Report</h3>
+            <p>Power BI measures and visuals, embedded on the website for every visitor.</p>
+          </div>
+        </div>
+
+        <div class="mt-36 grid grid-2">
+          <div class="prose">
+            <h3>Main challenges</h3>
+            <ul>
+              <li><strong>Cross-tab source data.</strong> Each sheet had one column per period. Unpivoting turned it into a table that Power BI can filter and chart.</li>
+              <li><strong>Sorting months correctly.</strong> Text month labels sort alphabetically, so I added a numeric month key to keep the timeline in order.</li>
+              <li><strong>Year-over-year change.</strong> A DAX measure compares each value with the same period a year earlier.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h3>What I would do differently today</h3>
+            <ul>
+              <li>Keep a history of every downloaded file instead of overwriting it, so mistakes in the source can be traced.</li>
+              <li>Add data checks before loading, like in my NBP pipeline.</li>
+              <li>Use a free scheduler (GitHub Actions) instead of paid cloud services for a public dataset.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Jan Kuraś</span>
+    <span><a href="../privacy.html">Privacy &amp; terms</a> · <a href="../index.html">Back to portfolio</a></span>
+  </footer>
+  <script src="../assets/js/powerbi-embed.js"></script>
+</body>
+</html>
